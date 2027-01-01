@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#122c2a">
+  <title>MINTH 민트 — 호텔 멤버십을 사용하는 새로운 방식</title>
+  <meta name="description" content="민트는 호텔 멤버십을 위한 기술 스타트업입니다. 방문객의 유·무료 멤버십을 담는 올인원 월렛과 호텔의 상품·가입·혜택·갱신 관리 도구를 만듭니다.">
+  <link rel="preload" href="./assets/urban.webp" as="image">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script src="./assets/site.js" defer></script>
+  <link rel="stylesheet" href="./assets/demo.css">
+  <script src="./assets/demo.js" defer></script>
+  <script src="./assets/platform.js" defer></script>
+  <link rel="stylesheet" href="./assets/scan.css">
+  <script src="./assets/scan.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M2 10h20M6 15h3"/></symbol>
+  <symbol id="gift" viewBox="0 0 24 24"><path d="M4 12v9h16v-9M2 7.5h20V12H2zM12 8v13M12 7C5 8 4 5 6 3s5 1 6 4c7 1 8-2 6-4s-5 1-6 4Z"/></symbol>
+  <symbol id="coupon" viewBox="0 0 24 24"><path d="M21.5 5H2.5v4.5a2.5 2.5 0 0 1 0 5V19h19v-4.5a2.5 2.5 0 0 1 0-5ZM9 5v2m0 4v2m0 4v2"/></symbol>
+  <symbol id="offer" viewBox="0 0 24 24"><path d="M10 4c0 5-3 9-8 9 5 0 8 3 8 9 1-6 4-9 9-9-5 0-8-4-9-9ZM18 2v6m-3-3h6"/></symbol>
+  <symbol id="qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-4M14 20v1M21 14v.1"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M3 20h18M5 15v-4m7 4V5m7 10V8"/></symbol>
+  <symbol id="shop" viewBox="0 0 24 24"><path d="M3 21h18M5 21V3h14v18M9 8h1m4 0h1m-6 4h1m4 0h1m-5 9v-5h4v5"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21v-1a8.5 6 0 0 1 17 0v1"/></symbol>
+  <symbol id="renew" viewBox="0 0 24 24"><path d="M4 8a9 9 0 0 1 16 0l1 2m0-6v6h-6m5 6a9 9 0 0 1-16 0l-1-2m0 6v-6h6"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M9.5 20a3.5 3.5 0 0 0 5 0M4 17h16c-2-2-2-5-2-8A6 6 0 0 0 6 9c0 3 0 6-2 8Z"/></symbol>
+  <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+</svg>
+<a class="skip" href="#main" data-en="Skip to content">본문으로 이동</a>
+<header id="head">
+ <div class="frame bar">
+  <a class="brand" href="#home" aria-label="MINTH"><svg viewBox="0 0 42 34" aria-hidden="true"><path fill="currentColor" d="M1 4h13l8 8v4H9l-8-8zM12 21h12L37 4h4v16l-7 8q-2 2-5 2H12z"/></svg>MINTH</a>
+  <nav id="menu" aria-label="주 메뉴" data-label="Main menu">
+      <a href="#about" data-en="About">회사 소개</a>
+      <a href="#platform" data-en="Explore">플랫폼 체험</a>
+      <a href="#members" data-en="For guests">고객</a>
+      <a href="#hotels" data-en="For hotels">호텔</a>
+      <a href="#faq" data-en="FAQ">FAQ</a>
+  </nav>
+  <div class="utils">
+    <button id="lang" aria-label="Switch to English" data-label="한국어로 변경"><svg class="ico" aria-hidden="true"><use href="#globe"/></svg><span class="ko">KO</span><b></b><span class="en">EN</span></button>
+    <button id="toggle" aria-label="메뉴" data-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+ </div>
+</header>
+<main id="main">
+ <section id="home" aria-label="민트 플랫폼 소개" data-label="Discover MINTH" data-scene="0">
+  <div class="scenery" aria-hidden="true">
+    <img src="./assets/urban.webp" alt="" fetchpriority="high" decoding="sync" class="current">
+    <img src="./assets/sky.webp" alt="" fetchpriority="low">
+    <img src="./assets/dining.webp" alt="" fetchpriority="low">
+  </div>
+  <div class="frame cover">
+   <div class="storyline" aria-live="polite">
+    <div class="story">
+     <p class="label">Hospitality Tech Startup</p>
+     <h1><span data-en="A new way to use">호텔 멤버십을</span><br><em data-en="hotel memberships">사용하는 새로운 방식</em><b class="hero-caret" aria-hidden="true">_</b></h1>
+     <p class="intro"><span data-en="Guests use one wallet for free and paid memberships across local hotels.">고객은 여러 호텔의 유·무료 로컬 멤버십을 한 지갑에 담아 사용하고,</span><br><span data-en="Hotels manage everything from sign-up to renewal in one place.">호텔에서는 가입부터 갱신까지 한 곳에서 관리합니다.</span></p>
+     <a class="btn" href="#platform"><span data-en="Explore the platform">플랫폼 체험하기</span><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+     <a class="btn" href="#hotels" hidden><span data-en="Explore hotel tools">호텔 서비스 보기</span><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+     <a class="btn" href="#members" hidden><span data-en="Explore the wallet">올인원 월렛 보기</span><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+   </div>
+   <div class="cover-bottom">
+    <div class="pager">
+     <button class="ring" id="prev" type="button" aria-label="이전 장면" data-label="Previous slide"><svg class="ico prev" aria-hidden="true"><use href="#arrow"/></svg></button>
+     <button class="ring" id="playback" type="button" aria-label="자동 전환 일시 정지" hidden>
+      <svg class="ico pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+      <svg class="ico play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 19 12 7 19.5Z"/></svg>
+     </button>
+     <button class="ring" id="next" type="button" aria-label="다음 장면" data-label="Next slide"><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button>
+     <span class="counter"><span class="number">01</span><span class="rail" aria-hidden="true"><span></span></span><span class="total">03</span></span>
+    </div>
+    <a href="#about" class="scroll" aria-label="민트 소개로 이동" data-label="Scroll to About MINTH">Scroll <svg class="ico down" aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+   <div class="glance">
+    <div class="chart">
+     <div class="caption-line"><strong data-en="New memberships">멤버십 가입 추이</strong><small data-en="7 days · Sample">7일 · 예시</small></div>
+     <svg class="spark" viewBox="0 0 250 64" aria-hidden="true" preserveAspectRatio="none">
+      <defs><linearGradient id="wash0" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".4"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+      <path d="M3 11H245M3 34H245M3 57H245" stroke="white" stroke-opacity=".23" stroke-dasharray="2 4"/>
+      <path class="area" d="M3 52 C19 52 25 33 43 33 S68 43 83 43 S106 24 123 24 S146 33 163 33 S186 14 203 14 S229 24 243 8V64H3Z" fill="url(#wash0)"/>
+      <path class="trace" d="M3 52 C19 52 25 33 43 33 S68 43 83 43 S106 24 123 24 S146 33 163 33 S186 14 203 14 S229 24 243 8" pathLength="1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle class="beacon" cx="243" cy="8" r="6.5" fill="currentColor" fill-opacity=".25"/>
+      <circle class="dot" cx="243" cy="8" r="3" fill="currentColor"/>
+     </svg>
+    </div>
+    <div class="chart" hidden>
+     <div class="caption-line"><strong data-en="Membership renewals">멤버십 갱신 추이</strong><small data-en="7 days · Sample">7일 · 예시</small></div>
+     <svg class="spark" viewBox="0 0 250 64" aria-hidden="true" preserveAspectRatio="none">
+      <defs><linearGradient id="wash2" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".4"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+      <path d="M3 11H245M3 34H245M3 57H245" stroke="white" stroke-opacity=".23" stroke-dasharray="2 4"/>
+      <path class="area" d="M3 51 C21 51 25 45 43 45 S70 18 83 18 S109 34 123 34 S148 25 163 25 S181 28 203 28 S229 8 243 8V64H3Z" fill="url(#wash2)"/>
+      <path class="trace" d="M3 51 C21 51 25 45 43 45 S70 18 83 18 S109 34 123 34 S148 25 163 25 S181 28 203 28 S229 8 243 8" pathLength="1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle class="beacon" cx="243" cy="8" r="6.5" fill="currentColor" fill-opacity=".25"/>
+      <circle class="dot" cx="243" cy="8" r="3" fill="currentColor"/>
+     </svg>
+    </div>
+    <div class="chart" hidden>
+     <div class="caption-line"><strong data-en="Dining benefits used">다이닝 혜택 이용</strong><small data-en="7 days · Sample">7일 · 예시</small></div>
+     <svg class="spark" viewBox="0 0 250 64" aria-hidden="true" preserveAspectRatio="none">
+      <defs><linearGradient id="wash1" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".4"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+      <path d="M3 11H245M3 34H245M3 57H245" stroke="white" stroke-opacity=".23" stroke-dasharray="2 4"/>
+      <path class="area" d="M3 46 C20 46 28 51 43 51 S68 23 83 23 S106 36 123 36 S142 15 163 15 S186 30 203 30 S230 12 243 12V64H3Z" fill="url(#wash1)"/>
+      <path class="trace" d="M3 46 C20 46 28 51 43 51 S68 23 83 23 S106 36 123 36 S142 15 163 15 S186 30 203 30 S230 12 243 12" pathLength="1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle class="beacon" cx="243" cy="12" r="6.5" fill="currentColor" fill-opacity=".25"/>
+      <circle class="dot" cx="243" cy="12" r="3" fill="currentColor"/>
+     </svg>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="mission" id="about">
+  <div class="frame">
+   <div class="purpose">
+    <p class="label">About MINTH</p>
+    <h2><span data-en="We connect guests">고객과 호텔을 잇는</span><br><span data-en="and hotels.">멤버십 플랫폼 아키텍트.</span></h2>
+    <div class="prose">
+      <p data-en="MINTH is a dedicated hotel membership platform from LOCALBIG.">민트는 LOCALBIG 에서 제공하는 호텔 멤버십 전용 플랫폼으로서,</p>
+      <p data-en="MINTH offers a complete end-to-end service. Guests can scan QR codes to join on site and redeem benefits. Hotels can issue and manage renewal vouchers for paid members.">QR 기반의 간편한 현장 가입과 혜택 이용은 물론, 유료 회원의 재가입을 돕는 리텐션 바우처의 발급부터 관리까지 완벽한 엔드투엔드 서비스를 제공하고 있습니다.</p>
+    </div>
+    <div class="about-links">
+     <a class="textlink" href="#platform" data-explore><span data-en="Explore the service journey">서비스 흐름 체험하기</span><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+     <a class="textlink" href="#hotels"><span data-en="View key services">주요 서비스 확인하기</span><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+   </div>
+   <figure class="visual">
+    <div class="service-map">
+     <svg class="service-routes" viewBox="0 0 600 440" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <defs>
+       <path id="service-0" pathLength="1" d="M408 125H399C350 125 388 220 334 220H266C212 220 250 125 201 125H192"/>
+       <path id="service-1" pathLength="1" d="M192 242H408"/>
+       <path id="service-2" pathLength="1" d="M408 359H399C350 359 388 264 334 264H266C212 264 250 359 201 359H192"/>
+      </defs>
+      <g class="route-join"><use href="#service-0"/><use class="service-light" href="#service-0"/></g>
+      <g class="route-use"><use href="#service-1"/><use class="service-light" href="#service-1"/></g>
+      <g class="route-renew"><use href="#service-2"/><use class="service-light" href="#service-2"/></g>
+      <g fill="#139c79" stroke="white" stroke-width="2.5">
+       <circle cx="192" cy="125" r="5"/><circle cx="408" cy="125" r="5"/>
+       <circle cx="192" cy="242" r="5"/><circle cx="408" cy="242" r="5"/>
+       <circle cx="192" cy="359" r="5"/><circle cx="408" cy="359" r="5"/>
+      </g>
+     </svg>
+     <div class="service-side">
+      <div class="service-role"><svg class="ico" aria-hidden="true"><use href="#user"/></svg><strong data-en="Guest">고객</strong><small data-en="Membership app">멤버십 앱</small></div>
+      <div class="service-node"><svg class="ico" aria-hidden="true"><use href="#qr"/></svg><span data-en="QR sign-up">QR 현장 가입</span></div>
+      <div class="service-node"><svg class="ico" aria-hidden="true"><use href="#coupon"/></svg><span data-en="Use benefits">혜택 이용</span></div>
+      <div class="service-node"><svg class="ico" aria-hidden="true"><use href="#gift"/></svg><span data-en="Renewal voucher">리텐션 바우처</span></div>
+     </div>
+     <div class="service-hub">
+      <svg viewBox="0 0 42 34" aria-hidden="true"><path fill="currentColor" d="M1 4h13l8 8v4H9l-8-8zM12 21h12L37 4h4v16l-7 8q-2 2-5 2H12z"/></svg>
+      <b>민트</b>
+     </div>
+     <div class="service-side">
+      <div class="service-role"><svg class="ico" aria-hidden="true"><use href="#shop"/></svg><strong data-en="Hotel">호텔</strong><small data-en="Role-based tools">직무별 업무 화면</small></div>
+      <div class="service-node"><svg class="ico" aria-hidden="true"><use href="#stack"/></svg><span data-en="Plans &amp; sign-ups">상품 구성·가입 안내</span></div>
+      <div class="service-node"><svg class="ico" aria-hidden="true"><use href="#check"/></svg><span data-en="Usage &amp; reversals">사용·취소 확인</span></div>
+      <div class="service-node"><svg class="ico" aria-hidden="true"><use href="#chart"/></svg><span data-en="Renewals &amp; insights">갱신 관리·성과 분석</span></div>
+     </div>
+    </div>
+   </figure>
+  </div>
+ </section>
+ <section id="platform" aria-labelledby="demo-title">
+  <div class="frame section" id="renewal">
+   <p class="label">Interactive demo</p>
+   <h2 id="demo-title" data-en="One membership, two perspectives">두 화면, 하나의 멤버십</h2>
+   <p class="desc" data-en="Follow a guest from sign-up to renewal and see what the hotel team sees along the way.">가입부터 갱신까지, 고객의 앱과 호텔의 화면이 어떻게 이어지는지 살펴보세요.</p>
+   <div class="journey" role="group" aria-label="멤버십 체험" data-label="Membership walkthrough" aria-describedby="demo-caption">
+    <div class="demo-scene">
+     <div class="demo-story" aria-live="off" aria-atomic="true">
+      <p class="demo-chapter"><svg class="ico" aria-hidden="true"><use href="#qr"/></svg><span></span></p>
+      <h3></h3>
+      <p class="demo-note"></p>
+     </div>
+     <div class="demo-art" aria-hidden="true">
+      <div class="demo-phone">
+       <i class="demo-island"></i>
+       <div class="demo-device-name"><svg class="ico"><use href="#user"/></svg><span data-en="Guest app">고객 앱</span></div>
+       <div class="demo-guest"></div>
+      </div>
+      <svg class="demo-link" aria-hidden="true" viewBox="0 0 495 100" preserveAspectRatio="none" fill="none" stroke-linecap="round">
+       <defs><path id="demo-route" d="M0 60V32Q0 0 32 0H463Q495 0 495 32V100" pathLength="1"/></defs>
+       <use href="#demo-route" class="demo-wire" stroke="#59b49d" stroke-width="2.4"/>
+       <g class="demo-packets" stroke="#008660">
+        <g class="to-guest"><use href="#demo-route" class="tail"/><use href="#demo-route" class="tip"/></g>
+        <g class="to-hotel"><use href="#demo-route" class="tail"/><use href="#demo-route" class="tip"/></g>
+       </g>
+       <g fill="#009c73" stroke="#fff" stroke-width="3.5">
+        <circle cx="0" cy="60" r="8.5"/>
+        <circle cx="495" cy="100" r="8.5"/>
+       </g>
+      </svg>
+      <div class="demo-desk">
+       <div class="demo-device-name"><svg class="ico"><use href="#shop"/></svg><span data-en="Hotel workspace">호텔 운영 화면</span><i></i></div>
+       <div class="demo-team"></div>
+      </div>
+     </div>
+    </div>
+    <div class="demo-controls">
+     <div class="demo-transport">
+      <button type="button" id="demo-prev" aria-label="이전 장면" data-label="Previous scene"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" id="demo-play" aria-label="일시 정지">
+       <svg viewBox="0 0 24 24" aria-hidden="true" class="demo-pause-icon"><rect x="5.7" y="4" width="4.4" height="16" rx="1.3"/><rect x="13.9" y="4" width="4.4" height="16" rx="1.3"/></svg>
+       <svg viewBox="0 0 24 24" aria-hidden="true" class="demo-play-icon"><path d="M6 4.8a1.3 1.3 0 0 1 2-1.1l12 7.2a1.3 1.3 0 0 1 0 2.2L8 20.3a1.3 1.3 0 0 1-2-1.1Z"/></svg>
+       <svg viewBox="0 0 24 24" class="ico demo-replay-icon" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1.4 7M4 4v6h6"/></svg>
+      </button>
+      <button type="button" id="demo-next" aria-label="다음 장면" data-label="Next scene"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      <span class="demo-count"><b>01</b> / 09</span>
+     </div>
+     <div class="demo-tracks" role="group" aria-label="원하는 과정으로 이동" data-label="Jump to a chapter">
+      <button type="button" aria-current="step"><span data-en="Sign up">현장 가입</span><i></i></button>
+      <button type="button"><span data-en="Use a benefit">혜택 사용</span><i></i></button>
+      <button type="button"><span data-en="Renew">멤버십 갱신</span><i></i></button>
+     </div>
+    </div>
+   </div>
+   <p id="demo-caption" data-en="Illustrative screens with sample activity.">서비스 흐름을 보여주는 가상 화면입니다.</p>
+  </div>
+ </section>
+ <section id="members">
+  <div class="frame section wallet">
+   <div class="member-art">
+    <div class="fan">
+     <div class="pass bronze"><span>SIGNATURE</span></div>
+     <div class="pass jade"><span>PREMIUM</span></div>
+     <div class="pass midnight">
+      <span>DINING</span>
+      <span>Privilege Membership</span>
+     </div>
+    </div>
+    <small>ALL-IN-ONE WALLET</small>
+   </div>
+   <div class="features">
+    <p class="label">For guests</p>
+    <h2><span data-en="One wallet for all">하나로 다 되는</span><br><span data-en="your hotel memberships">호텔 멤버십 올인원 월렛</span></h2>
+    <p class="desc" data-en="Keep your free and paid hotel memberships together, ready to use.">가입하신 유·무료 멤버십을 하나의 지갑에 담아 간편하게 사용하세요.</p>
+    <div class="points"><article><div class="glyph"><svg class="ico" aria-hidden="true"><use href="#search"/></svg></div><div><h3 data-en="Compare in one place">멤버십 선택은 한곳에서 자유롭게</h3><p data-en="Explore hotel plans and compare two sets of benefits side by side.">호텔별 상품을 둘러보고, 두 상품의 혜택을 나란히 비교해 내게 맞는 멤버십을 고릅니다.</p></div></article>
+    <article><div class="glyph"><svg class="ico" aria-hidden="true"><use href="#user"/></svg></div><div><h3 data-en="Sign up with one identity check">멤버십 가입은 본인 인증 한 번으로 빠르게</h3><p data-en="Choose a plan in the app or scan the hotel’s sign-up QR code to go directly to that plan.">앱에서 상품을 선택하거나 호텔의 가입 QR을 스캔하면 해당 상품의 가입 절차로 이어집니다.</p></div></article>
+    <article><div class="glyph"><svg class="ico" aria-hidden="true"><use href="#qr"/></svg></div><div><h3 data-en="Use benefits with a QR code">멤버십 혜택은 QR로 간편하게</h3><p data-en="Check the terms for a voucher, privilege or special offer. Present the QR code to staff and review used benefits in your history.">바우처·우대혜택·스페셜 오퍼의 이용 조건을 확인하고, 현장에서 QR을 보여주세요. 사용한 혜택도 다시 찾을 수 있습니다.</p></div></article></div>
+   </div>
+  </div>
+ </section>
+ <section id="hotels" class="frame section">
+  <p class="label">For hotels</p>
+  <h2><span data-en="From membership sign-ups">멤버십 가입부터</span><br><span data-en="to next season’s plans">다음 시즌의 상품 기획까지</span></h2>
+  <div class="banner"><img src="./assets/lobby.webp" alt="" loading="lazy">
+    <div><span data-en="Make decisions at the desk.">현장에서는 바로 확인하고,</span><br><span data-en="Use the results to plan ahead.">운영팀은 기록을 보고 결정합니다.</span></div>
+  </div>
+  <div class="operations"><article><div class="glyph"><svg class="ico" aria-hidden="true"><use href="#stack"/></svg></div><div><h3 data-en="Design memberships">호텔만의 상품 구성</h3><p data-en="Combine room vouchers and dining privileges in each plan, then run limited-time offers.">객실 숙박권과 다이닝 할인처럼 성격이 다른 혜택을 상품별로 구성하고, 기간 한정 오퍼를 운영합니다.</p></div></article>
+    <article><div class="glyph"><svg class="ico" aria-hidden="true"><use href="#qr"/></svg></div><div><h3 data-en="Guide sign-ups on site">현장에서 가입 안내</h3><p data-en="Staff can share a QR code for a specific plan. Managers can review which outlets brought in new members.">직원이 상품별 가입 QR을 안내합니다. 담당자는 어느 업장에서 가입으로 이어졌는지 살펴볼 수 있습니다.</p></div></article>
+    <article><div class="glyph"><svg class="ico" aria-hidden="true"><use href="#coupon"/></svg></div><div><h3 data-en="Trace redemptions">혜택 사용과 취소 확인</h3><p data-en="Staff check the guest’s QR code. If questions arise, they can look up redemptions and cancellations at their outlet.">고객이 제시한 QR로 혜택을 확인합니다. 문의가 들어오면 해당 업장의 사용·취소 이력을 찾아볼 수 있습니다.</p></div></article>
+    <article><div class="glyph"><svg class="ico" aria-hidden="true"><use href="#renew"/></svg></div><div><h3 data-en="Plan for renewals">재방문과 갱신 관리</h3><p data-en="Set renewal benefits for eligible members to see in the app, then review renewals and returning members.">호텔이 갱신 혜택을 정하면 대상 회원이 앱에서 안내를 확인합니다. 갱신과 재가입 실적도 살펴볼 수 있습니다.</p></div></article>
+    <article><div class="glyph"><svg class="ico" aria-hidden="true"><use href="#chart"/></svg></div><div><h3 data-en="Understand results">가입과 이용 성과 분석</h3><p data-en="Which plans attract members? Which benefits do they use? Compare sign-ups by plan and usage by benefit.">어느 상품에 많이 가입했고 어떤 혜택을 실제로 썼을까요? 상품별 가입 추이와 혜택별 이용 실적을 비교합니다.</p></div></article>
+    <article><div class="glyph"><svg class="ico" aria-hidden="true"><use href="#user"/></svg></div><div><h3 data-en="Work by role">직무에 맞는 업무 화면</h3><p data-en="Staff can put QR tasks within reach. Managers can bring the metrics they are allowed to view together on their dashboard.">현장 직원은 자주 쓰는 QR 업무를 바로 열고, 책임자는 권한 범위에서 필요한 지표를 대시보드에 모아 봅니다.</p></div></article></div>
+ </section>
+ <section id="faq">
+  <div class="frame section faqs">
+   <div><p class="label">FAQ</p><h2 data-en="Questions &amp; answers">자주 묻는 질문</h2></div>
+   <div class="answers">
+    <button type="button" id="faq-toggle" aria-controls="faq-list" aria-expanded="false" hidden>
+     <span class="expand-label" data-en="Expand all">모두 펼치기</span>
+     <span class="collapse-label" data-en="Collapse all">모두 접기</span>
+     <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+    </button>
+    <div id="faq-list">
+   <details><summary data-en="Do I need an app for each hotel?">호텔별로 앱을 따로 받아야 하나요?</summary><p data-en="MINTH keeps free and paid memberships from participating hotels in one app. Switch hotels to see the right cards and benefits.">민트에 참여하는 호텔의 유·무료 멤버십은 민트 앱 하나로 관리할 수 있습니다. 호텔을 전환하면 해당 호텔의 멤버십과 혜택을 볼 수 있습니다.</p></details>
+   <details><summary data-en="Can I join before visiting a hotel?">호텔에 방문하기 전에도 가입할 수 있나요?</summary><p data-en="You can join online when the plan permits it. Some hotels or plans require a sign-up QR code from staff.">온라인 가입이 가능한 상품은 앱에서 가입할 수 있습니다. 호텔이나 상품에 따라 현장에서 안내받은 가입 QR이 필요할 수 있습니다.</p></details>
+   <details><summary data-en="How do the two QR codes differ?">가입 QR과 혜택 QR은 어떻게 다른가요?</summary><p data-en="To join, a visitor scans the hotel’s QR code. To use a benefit, the member shows a QR code from the app to hotel staff.">가입할 때는 호텔이 제공하는 QR을 방문객이 스캔합니다. 혜택을 쓸 때는 반대로 회원이 앱에서 발급받은 QR을 호텔 직원에게 보여줍니다.</p></details>
+   <details><summary data-en="Are benefits and renewal terms the same everywhere?">모든 호텔의 혜택과 갱신 조건이 같나요?</summary><p data-en="They vary by hotel and plan. Check plan details before joining, then review your membership card and individual benefits in the app.">호텔과 상품마다 다릅니다. 가입 전에는 상품 상세에서, 가입 후에는 멤버십 카드와 각 혜택의 상세 안내에서 확인해 주세요.</p></details>
+   <details><summary data-en="Which devices can hotel teams use?">호텔에서는 어떤 기기로 사용할 수 있나요?</summary><p data-en="Hotel teams can work on a computer, tablet or smartphone. Available tasks depend on the device and the staff member’s permissions.">호텔 운영 화면은 PC·태블릿·스마트폰에서 사용합니다. 기기와 담당자의 권한에 따라 이용 가능한 업무가 달라집니다.</p></details>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer id="footer"><div class="frame">
+ <div class="end"><a class="brand" href="#home" aria-label="MINTH"><svg viewBox="0 0 42 34" aria-hidden="true"><path fill="currentColor" d="M1 4h13l8 8v4H9l-8-8zM12 21h12L37 4h4v16l-7 8q-2 2-5 2H12z"/></svg>MINTH</a>
+  <a id="contact" hidden><span data-en="Contact">문의하기</span><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a><a class="top" href="#home"><span data-en="Back to top">맨 위로</span><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+ </div>
+ <div class="fine"><span data-en="Copyright © 2027 LocalBIG Inc. All rights reserved.">Copyright © 2027 LocalBIG Inc. 모든 권리 보유.</span></div>
+</div></footer>
+</body>
+</html>
