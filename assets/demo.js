@@ -1,8 +1,12 @@
 (() => {
   const player = document.querySelector('.journey');
   const find = selector => player.querySelector(selector);
+  const chapterIcons = ['qr','coupon','renew'];
   const chapters = [...player.querySelectorAll('.demo-tracks button')];
   const play = find('#demo-play');
+  const heading = find('.demo-story h3');
+  const tracks = find('.demo-tracks');
+  const header = document.querySelector('#head');
   const story = find('.demo-story');
   const slide = find('.demo-scene');
   const guest = find('.demo-guest');
@@ -24,7 +28,16 @@
     <svg class="ico" viewBox="0 0 24 24"><path d="M3.5 6.5H7L9 4h6l2 2.5h3.5a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
   </div>`;
   const scan = () => `<div class="demo-scan">${qr}<i></i></div>`;
-  const voucher = () => `<div class="demo-ticket">${icon('coupon')}<small>DINING</small><b>${t('다이닝 바우처','Dining voucher')}</b></div>`;
+  const dining = `<svg class="ico" viewBox="0 0 40 32">
+    <path d="M5 22a15 15 0 0 1 30 0M2 22h36l-4 5H6zM18 3h4m-2 0v4M10 18q1.1-4 5.5-6"/>
+  </svg>`;
+  const calendar = `<svg class="ico" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/>
+  </svg>`;
+  const voucher = () => `<div class="demo-dining">
+    <div>${dining}<b>${t('다이닝 바우처','Dining voucher')}</b></div>
+    ${ends()}
+  </div>`;
   const ok = () => `<div class="demo-stamp">${icon('check')}</div>`;
   const chip = (label, glyph='check') => `<small class="demo-chip">${icon(glyph)}${label}</small>`;
   const row = (key,value) => `<div class="demo-row"><span>${key}</span><b>${value}</b></div>`;
@@ -33,76 +46,86 @@
   const plan = () => row(t('멤버십','Plan'),'DINING');
   const outlet = () => row(t('이용 업장','Outlet'),t('레스토랑','Restaurant'));
   const ends = () => row(t('유효기간','Valid until'),'2027.04.30');
-  const extra = () => row(t('기한 연장','Extended to'),'2027.06.30');
-  const retention = () => t('리텐션 전용 바우처','Renewal voucher');
+  const extendedDates = () => row(t('기존 기한','Original'),'2027.04.30') +
+    row(t('연장 기한','Extended'),'2027.06.30');
+  const retention = () => t('리텐션 전용 바우처','Renewal-only voucher');
   const unused = () => t('기존 미사용 바우처','Unused vouchers');
   const benefits = (issued=false) =>
     row(retention(),issued ? chip(t('1장 지급 완료','1 issued')) : t('1장 추가 지급','1 extra')) +
     row(unused(),issued ? chip(t('2개월 연장 완료','+2 months')) : t('2개월 연장','+2 months'));
-  const bonusTicket = issued => `<div class="demo-ticket demo-bonus">${icon('coupon')}<div>
-    <span>${retention()}</span><b>${issued ? t('1장 지급 완료','1 issued') : t('1장 추가 지급','1 extra voucher')}</b>
-  </div></div>`;
-  const offer = issued => bonusTicket(issued) + `<div class="demo-extension">
-    ${issued ? `<b>${unused()}</b>${ends()}${extra()}` : `${icon('renew')}<div><span>${unused()}</span><b>${t('2개월 연장','2 extra months')}</b></div>`}
+  const invite = () => `<div class="demo-invite">
+    <div class="demo-gift">${icon('gift')}${icon('offer')}${icon('offer')}</div>
+    <b>${t('갱신 혜택 2가지','2 renewal benefits')}</b>
+    ${row(t('멤버십 만료일','Expires'),'2027.04.30')}
   </div>`;
-  const membership = () => panel(t('나의 멤버십','My membership'),card);
+  const offer = issued => `<div class="demo-receipt">
+    <div class="demo-award">${icon('coupon')}<div>
+      <span>${t('리텐션 바우처','Renewal voucher')}</span>
+      <b>${issued ? t('1장 지급 완료','1 issued') : t('1장 추가 지급','1 extra voucher')}</b>
+    </div></div>
+    <div class="demo-award">${calendar}<div>
+      <span>${t('미사용 바우처','Unused vouchers')}</span>
+      <b>${issued ? t('2개월 연장 완료','+2 months') : t('2개월 연장','2 extra months')}</b>
+    </div></div>
+    ${issued ? extendedDates() : ''}
+  </div>`;
   const joined = () => chip(t('가입 완료','Joined'));
   const redeemed = () => chip(t('사용 완료','Redeemed'));
 
   // Each frame keeps the guest and hotel in the same moment.
   const scenes = [
     {
-      ko:['프런트에서','가입 QR을 확인해요','다이닝 멤버십을 고르면 직원이 가입 QR을 보여줘요. 앱에서 QR 스캐너를 열어주세요.'],
-      en:['Get the QR code','at the front desk','Choose the dining plan. When the hotel shows you the sign-up QR code, open the scanner in your app.'],
+      ko:['안내 데스크에서','멤버십을 선택해요','원하는 멤버십을 직원에게 알려 주세요. 직원이 해당 멤버십의 가입용 QR\u00a0코드를 보여 드려요.'],
+      en:['Choose a membership','at the front desk','Tell the staff which membership you’d like, and they’ll show you a QR\u00a0code to sign up.'],
       guest:()=>panel(t('스캔 대기 중','Ready to scan'),viewfinder),
       desk:()=>panel(t('현장 가입 안내','Join at the desk'),`<div class="demo-issue"><div>${qr}</div><div><b>DINING</b><span>${t('멤버십 가입 QR','Sign-up QR code')}</span></div></div>`),
       direction:'left'
     },{
-      ko:['가입 QR을 스캔하면','상품이 바로 열려요','호텔에서 보여준 QR을 스마트폰으로 스캔해요. 앱에서 혜택과 이용 조건을 확인한 뒤 가입해요.'],
-      en:['Scan to open','the right plan','Scan the hotel’s QR code with your phone. Review the benefits and terms in the app before joining.'],
+      ko:['QR 코드를 스캔해','가입을 시작해요','MINTH\u00a0앱으로 QR\u00a0코드를 스캔한 뒤, 멤버십 혜택과 이용 조건을 확인하고 가입을 진행하세요.'],
+      en:['Scan the QR code','to get started','Scan the code with the MINTH\u00a0app. Review the membership benefits and terms before you join.'],
       guest:()=>panel(t('가입 QR 스캔','Scan to join'),scan()),
-      desk:()=>panel(t('가입 상품 확인','Selected plan'),list(plan(),row(t('가입 경로','Channel'),t('프런트 QR','Front desk QR')),row(t('진행 상태','Status'),chip(t('가입 진행 중','In progress'),'user')))),
+      desk:()=>panel(t('가입 상품 확인','Selected plan'),list(plan(),row(t('가입 경로','Channel'),t('안내 데스크 QR','Front desk QR code')),row(t('진행 상태','Status'),chip(t('가입 진행 중','In progress'),'user')))),
       direction:'left'
     },{
-      ko:['가입을 마치면','카드가 발급돼요','멤버십 카드와 혜택이 앱 지갑에 담겨요. 호텔은 가입한 상품과 가입 장소를 확인할 수 있어요.'],
-      en:['Your card arrives','after you join','Once you finish signing up, your card and benefits appear in your app. The hotel sees which plan you joined and where.'],
-      guest:()=>membership()+joined(),
-      desk:()=>panel(t('멤버십 가입 내역','New membership'),list(plan(),row(t('가입 장소','Location'),t('프런트','Front desk')),row(t('가입 상태','Status'),joined()))),
+      ko:['가입을 마치면','멤버십 카드가 발급돼요','멤버십 카드와 혜택이 MINTH\u00a0월렛에 담겨요. 호텔에서는 가입 상품과 가입 장소를 확인할 수 있어요.'],
+      en:['Your membership card','is ready','Once you join, your card and benefits appear in your MINTH\u00a0wallet. Hotel staff can see which plan you chose and where you signed up.'],
+      guest:()=>panel(t('MINTH 월렛','MINTH wallet'),card+'<div class="demo-issued">'+icon('check')+t('카드 발급 완료','Card issued')+'</div>'),
+      desk:()=>panel(t('멤버십 가입 내역','New membership'),list(plan(),row(t('가입 장소','Location'),t('안내 데스크','Front desk')),row(t('가입 상태','Status'),joined()))),
       direction:'done'
     },{
-      ko:['레스토랑에서 쓸','바우처를 골라요','오늘 쓸 수 있는 바우처인지 앱에서 사용처와 유효기간을 살펴봐요. 직원은 QR 스캔을 준비합니다.'],
-      en:['Pick a dining','voucher','Check the restaurant and expiry date in the app. The restaurant team opens the scanner.'],
-      guest:()=>panel(t('나의 바우처','My vouchers'),voucher()+ends()),
-      desk:()=>panel(t('고객 QR 스캔','Scan a guest code'),`<div class="demo-ready">${icon('qr')}<span>${t('스캔 대기 중','Ready to scan')}</span></div>`),
+      ko:['사용할 다이닝','바우처를 선택해요','MINTH\u00a0앱에서 다이닝 바우처를 선택하고, 이용 가능한 레스토랑과 유효기간을 확인하세요.'],
+      en:['Choose a','dining voucher','Select a dining voucher in the MINTH\u00a0app to see which restaurants accept it and when it expires.'],
+      guest:()=>panel(t('나의 바우처','My vouchers'),voucher()),
+      desk:()=>panel(t('고객 QR 스캔','Scan guest QR code'),`<div class="demo-ready">${icon('qr')}<span>${t('스캔 대기 중','Ready to scan')}</span></div>`),
       direction:'right'
     },{
-      ko:['앱에서 발급한 QR을','직원에게 보여주세요','직원이 고객의 QR을 스캔하면 선택한 다이닝 바우처가 표시돼요. 사용할 수 있는 혜택인지 함께 확인해요.'],
-      en:['Show the QR code','to the team','Staff scan the code, see the dining voucher you selected and check that it’s valid.'],
+      ko:['바우처 QR 코드를','직원에게 보여 주세요','직원이 QR\u00a0코드를 스캔하면 호텔 운영 시스템에서 선택한 바우처의 사용 가능 여부를 확인할 수 있어요.'],
+      en:['Show your','voucher QR code','Hotel staff scan the QR\u00a0code from your app to verify that your voucher can be used at the restaurant.'],
       guest:()=>panel(t('혜택 사용 QR','Voucher QR'),scan()),
       desk:()=>panel(t('사용할 혜택 확인','Benefit check'),list(row(t('혜택','Benefit'),t('다이닝 바우처','Dining voucher')),outlet(),row(t('확인 결과','Result'),chip(t('사용 가능','Eligible'))))),
       direction:'right'
     },{
-      ko:['사용한 혜택이','이용내역에 남아요','고객은 앱에서 이용내역을 다시 볼 수 있어요. 호텔은 업장별로 어떤 혜택이 쓰였는지 확인합니다.'],
-      en:['Your visit appears','in your history','Look up your voucher in the app anytime. The hotel can review redemptions by outlet and benefit.'],
-      guest:()=>panel(t('이용내역','Activity'),ok()+'<b>'+t('다이닝 바우처','Dining voucher')+'</b>'+redeemed()),
+      ko:['바우처 사용 내역이','자동으로 기록돼요','사용한 바우처는 앱의 ‘이용 내역’에 남아요. 호텔에서는 업장별로 혜택 이용 실적을 확인할 수 있어요.'],
+      en:['Your voucher use is','automatically recorded','Redeemed vouchers appear under Activity in the app. Hotels can track benefit usage by outlet.'],
+      guest:()=>panel(t('이용 내역','Activity'),ok()+'<b>'+t('다이닝 바우처','Dining voucher')+'</b>'+redeemed()),
       desk:()=>panel(t('바우처 사용 내역','Voucher activity'),list(row(t('혜택','Benefit'),t('다이닝 바우처','Dining voucher')),outlet(),row(t('처리 결과','Result'),redeemed()))),
       direction:'done'
     },{
-      ko:['만료일이 다가오면','갱신 혜택을 살펴봐요','이 호텔은 갱신 고객에게 리텐션 전용 바우처를 추가로 드리고, 기존 미사용 바우처의 기한도 연장해 드려요.'],
-      en:['See your offer','before expiry','This hotel offers a bonus voucher on renewal and more time to use your existing unused vouchers.'],
-      guest:()=>membership()+chip(t('갱신 혜택 2가지','2 renewal benefits'),'gift'),
+      ko:['멤버십 만료 전,','갱신 혜택을 확인해요','이 호텔에서는 멤버십을 갱신하면 리텐션 전용 바우처를 추가로 받고, 미사용 바우처의 기한도 연장할 수 있어요.'],
+      en:['Discover your','renewal benefits','Renew your membership at this hotel to receive an extra voucher and more time to use your remaining vouchers.'],
+      guest:()=>panel('DINING',invite()),
       desk:()=>panel(t('갱신 혜택 설정','Renewal settings'),list(plan(),benefits())),
       direction:'left'
     },{
-      ko:['갱신할 상품과','신청 기간을 확인해요','3월 30일부터 5월 30일까지 다이닝 멤버십을 갱신하면 바우처 1장과 2개월 연장 혜택을 함께 받아요.'],
-      en:['Check your plan','and renewal dates','Renew the dining plan from March 30 to May 30 for a bonus voucher and two extra months on unused vouchers.'],
-      guest:()=>panel(t('갱신 혜택','Renewal offer'),offer(false)),
+      ko:['갱신 혜택을 받을 수 있는','기간을 확인해요','3월\u00a030일부터 5월\u00a030일까지 다이닝 멤버십을 갱신하면 두 가지 혜택을 모두 받을 수 있어요.'],
+      en:['Check your','renewal window','Renew your dining membership between March\u00a030 and May\u00a030 to receive both renewal benefits.'],
+      guest:()=>panel(t('갱신 신청 기간','Renewal window'),`<b class="demo-dates">${t('3월 30일 – 5월 30일','Mar 30 – May 30')}</b>`+offer(false)),
       desk:()=>panel(t('다이닝 갱신 조건','Dining renewal terms'),list(row(t('신청 기간','Offer window'),t('3월 30일 – 5월 30일','Mar 30 – May 30')),benefits())),
       direction:'left'
     },{
-      ko:['바우처 한 장 더,','사용 기한은 두 달 더','리텐션 전용 바우처 1장이 추가됐어요. 기존 미사용 바우처의 기한은 4월 30일에서 6월 30일로 연장됐어요.'],
-      en:['One more voucher,','two more months','Your renewal voucher is in your wallet. Unused vouchers originally valid until April 30 now expire on June 30.'],
-      guest:()=>panel(t('갱신 완료','Renewal complete'),offer(true)),
+      ko:['바우처 한 장 더,','사용 기한은 두 달 더','리텐션 전용 바우처 1장이 추가로 발급되고, 미사용 바우처의 기한이 4월\u00a030일에서 6월\u00a030일로 연장됐어요.'],
+      en:['One more voucher,','two more months','You’ve received an extra renewal voucher. Your unused vouchers now expire on June\u00a030 instead of April\u00a030.'],
+      guest:()=>panel(`<span class="demo-renewed">${icon('check')}${t('갱신 완료','Renewed')}</span>`,offer(true)),
       desk:()=>panel(t('멤버십 갱신 내역','Renewal history'),list(plan(),benefits(true))),
       direction:'done'
     }
@@ -110,10 +133,15 @@
 
   const interval = 6000;
   const perChapter = scenes.length / chapters.length;
+  const segments = chapters.flatMap(el => {
+    const rail = el.querySelector('i');
+    return Array.from({length:perChapter}, () => rail.appendChild(document.createElement('b')));
+  });
   const renewalStart = 2 * perChapter;
   let current = location.hash === '#renewal' ? renewalStart : 0;
   let reduced = limited.matches;
   let elapsed = 0, paused = reduced, ended = false;
+  let manualPlay = false;
   let visible = false, request = null, last = 0;
   function progress() {
     // Follow the player clock so a pause, seek or hidden tab also stops the signal.
@@ -125,28 +153,31 @@
       packets.style.setProperty('--travel', done ? .5 + travel / 2 : travel);
       packets.style.setProperty('--power', Math.min(1, t * 8, (1 - t) * 8));
     }
-    const pos = (current + elapsed / interval) / perChapter;
-    chapters.forEach((el,i) => {
-      const n = Math.max(0,Math.min(1,pos-i));
-      el.lastElementChild.style.setProperty('--progress',n);
-    });
+    segments[current].style.setProperty('--progress', elapsed / interval);
   }
   function render() {
     const item = scenes[current], part = Math.floor(current / perChapter);
     const [line1,line2,note] = isEnglish() ? item.en : item.ko;
     chapters.forEach((el,i) => {
+      el.classList.toggle('past',i < part);
+      el.querySelector('use').setAttribute('href','#'+(i < part ? 'check' : chapterIcons[i]));
       if (i === part) el.setAttribute('aria-current','step');
       else el.removeAttribute('aria-current');
     });
-    find('.demo-chapter use').setAttribute('href','#'+['qr','coupon','renew'][part]);
+    segments.forEach((segment,i) => {
+      segment.classList.toggle('past',i < current);
+      segment.classList.toggle('now',i === current);
+    });
+    find('.demo-chapter use').setAttribute('href','#'+chapterIcons[part]);
     find('.demo-chapter span').textContent = chapters[part].textContent;
     find('.demo-count b').textContent = String(current+1).padStart(2,'0');
-    find('.demo-story h3').replaceChildren(line1,document.createElement('br'),line2);
+    heading.replaceChildren(line1,document.createElement('br'),line2);
     find('.demo-note').textContent = note;
     guest.innerHTML = item.guest();
     hotel.innerHTML = item.desk();
     slide.dataset.direction = item.direction;
     slide.dataset.chapter = part;
+    slide.dataset.step = current+1;
     find('#demo-prev').disabled = current===0;
     find('#demo-next').disabled = current===scenes.length-1;
     if (!reduced) [story,guest,hotel].forEach((el,i)=>{
@@ -157,12 +188,13 @@
     progress();
   }
   function sync() {
-    const running = !paused && !ended && !document.hidden && visible && !document.querySelector('#head.open');
+    const waiting = paused || !visible;
+    const running = !waiting && !ended && !document.hidden && !header.classList.contains('open');
     const label = ended ? t('처음부터 다시 보기','Replay from start') :
-                  paused ? t('재생','Play') : t('일시 정지','Pause');
+                  waiting ? t('재생','Play') : t('일시 정지','Pause');
     play.setAttribute('aria-label',label);
     play.title = label;
-    play.dataset.mode = ended ? 'replay' : paused ? 'play' : 'pause';
+    play.dataset.mode = ended ? 'replay' : waiting ? 'play' : 'pause';
     story.setAttribute('aria-live',running ? 'off':'polite');
     player.classList.toggle('demo-running',running);
     if (running === (request !== null)) return;
@@ -201,8 +233,11 @@
     render();
   }
   play.addEventListener('click',()=>{
-    if (ended) { paused = false; seek(0); }
-    else { paused = !paused; sync(); }
+    manualPlay = ended || paused || !visible;
+    paused = !manualPlay;
+    onView();
+    if (ended) seek(0);
+    else sync();
   });
   find('#demo-prev').addEventListener('click',()=>seek(current-1));
   find('#demo-next').addEventListener('click',()=>seek(current+1));
@@ -229,17 +264,25 @@
   document.querySelector('[data-explore]').addEventListener('click',()=>seek(0));
   document.querySelector('.story .btn').addEventListener('click',()=>seek(0));
   window.addEventListener('hashchange',()=>{if (location.hash==='#renewal') seek(renewalStart);});
-  document.querySelector('#lang').addEventListener('click',()=>{render();sync();});
+  document.addEventListener('minth:languagechange',()=>{render();sync();});
+  document.querySelector('#lang').addEventListener('click',onView);
   limited.addEventListener('change',({matches})=>{
     reduced = matches;
-    if (reduced) paused = true;
+    if (reduced) { paused = true; manualPlay = false; }
     sync();
   });
   document.addEventListener('visibilitychange',sync);
-  new MutationObserver(sync).observe(document.querySelector('#head'),{attributes:true,attributeFilter:['class']});
+  new MutationObserver(sync).observe(header,{attributes:true,attributeFilter:['class']});
   function onView() {
-    const box=player.getBoundingClientRect(), top=document.querySelector('#head').offsetHeight;
-    const next = Math.min(innerHeight,box.bottom)-Math.max(top,box.top) >= Math.min(box.height,innerHeight-top)*.64;
+    const viewport = window.visualViewport;
+    const top = Math.max(header.getBoundingClientRect().bottom, viewport?.offsetTop || 0);
+    const bottom = viewport ? viewport.offsetTop + viewport.height : innerHeight;
+    const box = player.getBoundingClientRect();
+    const controlsBottom = Math.max(play.getBoundingClientRect().bottom, tracks.getBoundingClientRect().bottom);
+    // Never start unattended with the story or transport off screen. Short landscape
+    // windows can still play explicitly while the user looks around the demo.
+    if (box.bottom <= top || box.top >= bottom) manualPlay = false;
+    const next = manualPlay || (heading.getBoundingClientRect().top >= top && controlsBottom <= bottom);
     if (next !== visible) {visible=next;sync();}
   }
   render();
@@ -247,4 +290,8 @@
   onView();
   window.addEventListener('scroll',onView,{passive:true});
   window.addEventListener('resize',onView);
+  window.visualViewport?.addEventListener('resize',onView);
+  window.visualViewport?.addEventListener('scroll',onView);
+  player.addEventListener('animationend',onView);
+  if ('ResizeObserver' in window) new ResizeObserver(onView).observe(player);
 })();

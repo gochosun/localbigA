@@ -30,15 +30,21 @@ document.addEventListener('keydown', e => {
   }
 });
 
+function currentSection() {
+  const last = targets[targets.length - 1];
+  const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  // On tall screens the FAQ link can hit the end of the page well before the
+  // section reaches the header. Opening answers then moves the page end down.
+  if (atEnd || (location.hash === '#' + last.id && last.getBoundingClientRect().top <= innerHeight / 2)) return last;
+  const line = header.offsetHeight + 64;
+  return targets.filter(el => el.getBoundingClientRect().top <= line).pop();
+}
+
 function setHeader() {
   header.classList.toggle('solid', window.scrollY > 36);
-  const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-  let current = -1;
-  targets.forEach((target, i) => {
-    if (target.getBoundingClientRect().top <= header.offsetHeight + 64 || atEnd) current = i;
-  });
+  const current = currentSection();
   links.forEach((a, i) => {
-    if (i === current) a.setAttribute('aria-current','location');
+    if (targets[i] === current) a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');
   });
   syncPlayback();
@@ -58,7 +64,23 @@ const charts = all('.chart');
 const playback = $('#playback');
 const fill = home.querySelector('.rail span');
 const slideDuration = 5000;
+// The photos already have a src. Wait for these same resources, including cached loads.
+const photoReady = Array.from(photos, async photo => {
+  if (!photo.complete) await new Promise(resolve => {
+    photo.onload = photo.onerror = () => {
+      photo.onload = photo.onerror = null;
+      resolve();
+    };
+  });
+  if (!photo.naturalWidth) return false;
+  if (photo.decode) {
+    try { await photo.decode(); }
+    catch { return false; }
+  }
+  return true;
+});
 let slideIndex = 0;
+let pendingSlide = null;
 let paused = motion.matches;
 let hoveringLink = false;
 let start = null;
@@ -68,10 +90,12 @@ let frame = null;
 
 // One clock drives both the line and the slide. A hold preserves the remaining time.
 function tick(now) {
-  elapsed += Math.max(0, now - lastFrame);
+  if (!pendingSlide && photos[slideIndex].naturalWidth) {
+    elapsed = Math.min(slideDuration, elapsed + Math.max(0, now - lastFrame));
+    fill.style.transform = 'scaleX(' + elapsed / slideDuration + ')';
+    if (elapsed >= slideDuration) slide(1, true);
+  }
   lastFrame = now;
-  if (elapsed >= slideDuration) slide(1);
-  else fill.style.transform = 'scaleX(' + elapsed / slideDuration + ')';
   frame = requestAnimationFrame(tick);
 }
 
@@ -85,6 +109,7 @@ function syncPlayback() {
     lastFrame = performance.now();
     frame = requestAnimationFrame(tick);
   } else {
+    if (pendingSlide?.automatic) pendingSlide = null;
     cancelAnimationFrame(frame);
     frame = null;
   }
@@ -99,13 +124,26 @@ function labelPlayback() {
   playback.title = label;
 }
 
-function slide(delta) {
+async function slide(delta, automatic = false) {
+  const base = pendingSlide && !pendingSlide.automatic ? pendingSlide.index : slideIndex;
+  const request = {index:(base + delta + photos.length) % photos.length, automatic};
+  pendingSlide = request;
+  // A newer gesture or a playback hold supersedes an outstanding automatic change.
+  // Keep the old photo, graph and link together until the replacement can be painted.
+  while (request.index !== slideIndex) {
+    const ready = await photoReady[request.index];
+    if (pendingSlide !== request) return;
+    if (ready) break;
+    request.index = (request.index + delta + photos.length) % photos.length;
+  }
+  pendingSlide = null;
   elapsed = 0;
   lastFrame = performance.now();
   fill.style.transform = 'scaleX(0)';
+  if (request.index === slideIndex) return;
   // Enable fading only on navigation so the other photos never fade out on page load.
   scenery.classList.add('has-navigated');
-  slideIndex = (slideIndex + delta + photos.length) % photos.length;
+  slideIndex = request.index;
   home.dataset.scene = String(slideIndex);
   slideLinks.forEach((link,i) => {
     link.hidden = i !== slideIndex;
@@ -141,6 +179,9 @@ motion.addEventListener('change', () => {
 labelPlayback();
 playback.hidden = false;
 setHeader();
+photoReady[0].then(ready => {
+  if (!ready && slideIndex === 0 && !pendingSlide) slide(1);
+});
 $('#prev').addEventListener('click', () => slide(-1));
 $('#next').addEventListener('click', () => slide(1));
 home.addEventListener('keydown', e => {
@@ -167,16 +208,37 @@ home.addEventListener('touchend',e => {
 const labels = all('[data-label]').map(el => [el, el.getAttribute('aria-label')]);
 const texts = all('[data-en]').map(el => [el, Array.from(el.childNodes)]);
 const koreanTitle = document.title;
+const description = document.querySelector('meta[name="description"]');
+const koreanDescription = description.content;
+function readingAnchor() {
+  const top = header.offsetHeight;
+  const section = currentSection() || home;
+  // Anchor the particular answer, tile or demo already being read on long sections.
+  const parts = section.querySelectorAll('details, article, .journey, .banner, .features, .visual');
+  return Array.from(parts).find(el => {
+    const box = el.getBoundingClientRect();
+    return box.top <= top && box.bottom > top;
+  }) || section;
+}
 $('#lang').addEventListener('click', () => {
+  settleFaq();
+  const anchor = readingAnchor();
+  const offset = anchor.getBoundingClientRect().top;
+  const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   const en = document.documentElement.lang === 'ko';
   document.documentElement.lang = en ? 'en' : 'ko';
   document.title = en ? 'MINTH — A new way to use hotel memberships' : koreanTitle;
+  description.content = en ? description.dataset.descriptionEn : koreanDescription;
   for (const [el, original] of texts) {
     if (en) el.textContent = el.dataset.en;
     else el.replaceChildren(...original);
   }
   for (const [el, original] of labels) el.setAttribute('aria-label', en ? el.dataset.label : original);
   labelPlayback();
+  document.dispatchEvent(new Event('minth:languagechange'));
+  const top = atEnd ? document.documentElement.scrollHeight :
+    window.scrollY + anchor.getBoundingClientRect().top - offset;
+  window.scrollTo({top, behavior:'instant'});
   setHeader();
 });
 
@@ -247,7 +309,6 @@ function settleFaq() {
   for (const item of faqMotion.keys()) finishFaq(item);
 }
 motion.addEventListener('change', settleFaq);
-$('#lang').addEventListener('click', settleFaq);
 updateFaqToggle();
 faqToggle.hidden = false;
 

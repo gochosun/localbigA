@@ -84,7 +84,9 @@ h3{font-size:clamp(21px,1.55vw,26px);font-weight:650}
 .points p{margin-top:6px}
 .banner{position:relative;display:flex;align-items:center;min-height:245px;width:100%;aspect-ratio:4.1;margin:40px 0 48px;border-radius:21px;overflow:hidden}
 .banner img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center 58%}
-.banner div{position:relative;padding:5%;font-size:clamp(21px,1.82vw,32px);color:white;line-height:1.5;font-weight:550;letter-spacing:-.035em;max-width:52%}
+.banner:after{position:absolute;content:'';inset:0;background:linear-gradient(90deg,transparent 20%,#110c08a6 39%,#110c0899 56%,transparent 77%)}
+.banner div{position:relative;z-index:1;padding:1.5% 0 1.5% 5%;font-size:clamp(17px,1.5vw,24px);color:white;line-height:1.55;font-weight:550;letter-spacing:-.035em;max-width:36%;text-shadow:0 1px 5px #0007}
+.banner span{text-wrap:balance}
 .operations{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 5%}
 .operations .glyph{margin-bottom:19px}
 .faqs{grid-template-columns:.78fr 1.22fr;align-items:start}
@@ -120,7 +122,10 @@ html[lang=en] .label{letter-spacing:.14em}
  .wallet,.mission .frame,.faqs{gap:5%}
  .points article{gap:13px}
  .member-art{aspect-ratio:.76}
- .banner div{max-width:62%;text-shadow:0 1px 5px #0007}
+ .banner{font-size:clamp(18px,1.95vw,21px);--copy-end:calc(5% + 14.5em)}
+ .banner:lang(en){font-size:clamp(16px,2vw,18px);--copy-end:calc(5% + 17.5em)}
+ .banner div{font-size:inherit;max-width:var(--copy-end)}
+ .banner:after{background:linear-gradient(90deg,#070302e6,#100805f5 calc(var(--copy-end) + 2%),#110c0866 calc(var(--copy-end) + 15%),transparent 88%)}
 }
 @media(max-width:880px){
  #toggle{display:grid;width:44px;height:44px;margin-right:-9px;align-content:center;justify-content:center;gap:6px}
@@ -143,9 +148,6 @@ html[lang=en] .label{letter-spacing:.14em}
  .member-art>small{font-size:1.65cqw;bottom:5%}
  .operations{grid-template-columns:repeat(2,1fr);gap:34px 6%}
  .banner{min-height:219px}
- .banner div{max-width:75%}
- .banner:after{position:absolute;content:'';inset:0;background:linear-gradient(90deg,#021c1e88,transparent 88%)}
- .banner div{z-index:1}
  .label{margin-bottom:18px}
 }
 @media(max-width:620px){
@@ -173,7 +175,10 @@ html[lang=en] .label{letter-spacing:.14em}
  .glyph{width:37px;height:37px;border-radius:11px}
  .glyph svg{width:21px}
  .points{margin-top:24px}
- .banner{min-height:198px;margin:27px 0 32px;border-radius:17px}
+ #hotels h2{font-size:clamp(21px,6.55vw,40px);text-wrap:balance}
+ .banner{min-height:230px;margin:27px 0 32px;border-radius:17px}
+ .banner:lang(en) span{display:inline-block;max-width:17.5em}
+ .banner:after{background:linear-gradient(0deg,#100c09db,#100c09a6 59%,#100c0914)}
  .banner div{align-self:flex-end;max-width:100%;padding:7%;font-size:clamp(17px,4.25vw,22px)}
  .banner img{object-position:42% center}
  .operations{grid-template-columns:1fr;gap:24px}
@@ -292,6 +297,9 @@ html[lang=en] .story em{font-style:italic}
  .counter{grid-column:1/-1;margin:0 1px;gap:8px}
  .rail{flex:1;width:auto}
 }
+@media(max-width:380px){
+ .banner:lang(en) div{font-size:clamp(15px,4.5vw,17px);padding-inline:5%}
+}
 @media(max-width:370px){
  .story :is(h1,h2){font-size:9.75vw}
  .story .intro{font-size:13px}
@@ -310,6 +318,64 @@ html[lang=en] .story em{font-style:italic}
  .story .intro{margin:12px 0 18px}
  .scenery img{height:68%}
  .scenery:after{background:linear-gradient(180deg,#061716a6,transparent 24%,#03141188 39%,#0e221f 68%,#06201c)}
+}
+/* Give all three English chart captions the same room, including the sample period. */
+.glance:lang(en){min-width:350px}
+.glance:lang(en) .caption-line{white-space:nowrap;gap:10px}
+@media(max-width:1080px){
+ .glance:lang(en){min-width:330px;padding-inline:15px}
+}
+@media(max-width:880px){
+ .glance:lang(en){min-width:322px}
+}
+@media(min-width:621px) and (max-width:740px){
+ .pager:lang(en){display:grid;grid-template-columns:repeat(3,1fr)}
+ .pager:lang(en) .counter{grid-column:1/-1;margin:0;gap:8px}
+ .pager:lang(en) .rail{flex:1}
+ .glance:lang(en){padding:13px 16px 10px}
+ .glance:lang(en) .spark{height:58px;margin-top:8px}
+}
+@media(max-width:620px){
+ .glance:lang(en){min-width:278px}
+ .cover:lang(en){padding-bottom:clamp(153px,20svh,202px)}
+}
+/* Tablet hero. Keep the desktop arrangement on wide, mouse-only screens. */
+@media screen and (min-width:621px) and (max-width:1366px) and (min-height:500px) and (any-pointer:coarse),
+       screen and (min-width:621px) and (max-width:1024px) and (orientation:portrait){
+ #home .cover{--cluster:clamp(344px,34vw,422px)}
+ #home .glance{width:var(--cluster);min-width:0;bottom:calc(var(--base) + 58px);padding:14px 18px 12px;border-radius:17px}
+ #home .glance .spark{height:clamp(60px,7.8svh,78px);margin-top:10px}
+ #home .pager{display:flex;gap:10px;margin-left:auto;width:var(--cluster);font-size:12px}
+ #home .pager .ring{width:44px;height:44px}
+ #home .pager .counter{margin:0 0 0 6px;flex:1;gap:11px}
+ #home .pager .rail{width:auto;flex:1}
+ @media (max-width:880px){
+  #home .cover{--cluster:clamp(344px,47vw,390px)}
+ }
+ @media (min-width:881px) and (max-width:969px){
+  #home .scroll{left:0;transform:none}
+ }
+ /* Leave room below the longer English links in narrow split views. */
+ @media (max-width:750px){
+  #home{min-height:700px}
+  #home .cover{padding-bottom:clamp(0px,calc(896px - 100svh),156px)}
+ }
+}
+@media(max-width:510px){
+ /* Both languages use the same 44px controls and 14px gap below the chart. */
+ #home .cover{padding-bottom:calc(var(--base) + 166px)}
+ #home .cover-bottom{width:100%;bottom:var(--base)}
+ #home .pager{display:flex;gap:10px;font-size:12px}
+ #home .pager .ring{width:44px}
+ #home .pager .counter{flex:1;margin-left:6px}
+ #home .glance{width:100%;min-width:0;bottom:calc(var(--base) + 58px);padding:12px 14px 9px}
+ #home .glance .spark{height:44px}
+ #home .caption-line strong{font-size:clamp(12px,3.5vw,14px)}
+ #home .caption-line small{font-size:clamp(10px,2.9vw,11px)}
+}
+@media(max-width:510px) and (prefers-reduced-motion:no-preference){
+ html[lang=ko] .story>.btn{animation-name:hero-button-arrive}
+ @keyframes hero-button-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
 @media (prefers-reduced-motion:no-preference){
  :root{--ease:cubic-bezier(.19,.72,.23,1)}
