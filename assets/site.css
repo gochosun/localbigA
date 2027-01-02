@@ -179,7 +179,7 @@ html[lang=en] .label{letter-spacing:.14em}
  .banner{min-height:230px;margin:27px 0 32px;border-radius:17px}
  .banner:lang(en) span{display:inline-block;max-width:17.5em}
  .banner:after{background:linear-gradient(0deg,#100c09db,#100c09a6 59%,#100c0914)}
- .banner div{align-self:flex-end;max-width:100%;padding:7%;font-size:clamp(17px,4.25vw,22px)}
+ .banner div{max-width:100%;padding:7%;font-size:clamp(17px,4.25vw,22px)}
  .banner img{object-position:42% center}
  .operations{grid-template-columns:1fr;gap:24px}
  .operations article{display:flex;gap:13px}
