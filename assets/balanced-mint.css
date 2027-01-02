@@ -1,0 +1,197 @@
+/* MINTH | Balanced Mint */
+:root{
+ /* Each base color also fills the next section’s tiles. */
+ --platform-bg:#9DEFD9;--members-bg:#C2F9EB;--hotels-bg:#A6F2DE;
+ /* Shared controls on light mint surfaces. */
+ --icon-bg:var(--platform-bg);--control-light:var(--members-bg);
+ --control-active:var(--pitch);--control-fg:var(--bright);--control-hover:var(--deep);
+ --balance:#B2F8E6;--vivid:#66F1CD;--pitch:#141416;--deep:#003F36;--secondary:#164C43;
+ --veil:#DEFDF4;--mist:#EFFEF9;--soft-edge:#07392F33;--bright:#94FFDE
+}
+/* The transparent root uses this black canvas at both scroll edges. */
+body{background:#000000}
+:is(#about,#platform,#members,#hotels,#faq),header:is(.solid,.open){
+ --ink:var(--pitch);--green:var(--deep);--muted:var(--secondary);--line:var(--soft-edge);
+ --mint-ink:var(--pitch);--mint-link:var(--deep);--mint-fresh:var(--vivid);
+ --shadow:0 18px 38px -24px #005D5138
+}
+:is(#about,#platform,#members,#hotels,#faq),header:is(.solid,.open){color:var(--pitch)}
+:is(#about,#platform,#members,#hotels,#faq,header:is(.solid,.open)) ::selection{color:var(--bright);background:var(--pitch)}
+:is(#about,#platform,#members,#hotels,#faq,header:is(.solid,.open)) :focus-visible{outline-color:#003F36}
+:is(#about,#platform,#members,#hotels,#faq) .label{color:#0A372F}
+:is(#about,#platform,#members,#hotels,#faq) .label:before{background:linear-gradient(90deg,#151616 0 39%,transparent 39% 57%,#096552 57%)}
+:is(#about,#members,#hotels) h2 span:last-child,#demo-title span{color:#005547}
+/* The overlay moves with the hero. Only its palette changes on scroll. */
+#head:is(.solid,.open){
+ background:rgba(0,0,0,.84);color:#fff;border-color:#ffffff26;box-shadow:none;
+ --line:#ffffff1f
+}
+#head:is(.solid,.open) :is(.brand svg,#lang,#lang span){color:inherit}
+#head:is(.solid,.open) #lang b{background:#ffffff73}
+#head:is(.solid,.open) :focus-visible{outline-color:var(--bright)}
+#head:is(.solid,.open) nav{--nav-text:#fff;--nav-wash:#ffffff1f;--nav-mark:var(--bright)}
+#head:is(.solid,.open) nav a[aria-current="location"]{color:#0B1815;text-shadow:none}
+#head:is(.solid,.open) nav a[aria-current="location"]::before{
+ background:var(--platform-bg);opacity:1;transform:none;border-radius:999px
+}
+#head:is(.solid,.open) nav a[aria-current="location"]::after{opacity:0}
+@media(max-width:880px){
+ #head.open,#head.open nav{background:rgba(0,0,0,.94)}
+ #head.open nav a{padding-inline:18px;border-radius:999px;border-top-color:transparent}
+}
+/* Main fills the margins around the narrower hotel section. */
+#about{background-color:var(--balance)}
+#platform{background-color:var(--platform-bg)}
+#members{background-color:var(--members-bg)}
+#main,#hotels{background-color:var(--hotels-bg)}
+#about:before{background:radial-gradient(ellipse 30% 38% at 73% 50%,#E5FFF7B0,transparent 98%),radial-gradient(ellipse 23% 35% at 94% 27%,#12D5B939,transparent 86%)}
+#about .scan-mosaic{mix-blend-mode:multiply;filter:saturate(.65) brightness(.64);opacity:.55}
+#about .textlink:first-child{background:var(--control-active);color:var(--control-fg);box-shadow:0 6px 12px -7px #03433866}
+#about .textlink:first-child .ico{color:inherit}
+#about .textlink:first-child:is(:hover,:focus-visible){background:var(--control-hover)}
+#about .textlink+.textlink:hover{color:var(--deep)}
+#about .service-role small{color:#164C43}
+#about .service-role svg{color:var(--pitch)}
+#about .service-map:before{background:radial-gradient(ellipse,#E1FFF050,transparent 67%)}
+#about .service-hub{
+ color:var(--bright);
+ background:linear-gradient(138deg,#2C3432,var(--pitch) 62%);
+ box-shadow:0 2.15cqw 4.7cqw -.9cqw #0030274A,inset 0 .22cqw #FFFFFF45,inset 0 0 0 .17cqw #0004
+}
+#about .service-hub:before{border-color:#06473B37;box-shadow:0 0 0 1.25cqw #EBFFF92E}
+#about .service-hub:after{border-color:#00554366}
+#about .service-node{
+ background:var(--platform-bg);color:var(--pitch);
+ border-color:#024A3F1F;box-shadow:0 1.3cqw 3.2cqw -.85cqw #0B705734,inset 0 .1cqw #FFF8
+}
+#about .service-node .ico{color:var(--deep)}
+#about .service-routes{stroke:#12806D}
+#about .service-routes circle{stroke:#B1FFE6;fill:#043D35}
+#about .service-light{stroke:#141416}
+@keyframes service-pair{
+ 0%,32%,100%{border-color:#024A3F1F}
+ 9%,21%{border-color:#14483F;box-shadow:0 1.25cqw 3.15cqw -.55cqw #035A4930,0 0 0 .48cqw #00523A17}
+}
+#members .member-art{background:var(--platform-bg)}
+#platform .demo-scene:before,#platform .demo-scene:after,#platform .demo-art:before,
+#members .member-art:before,#members .member-art:after{content:none}
+/* Walkthrough */
+#platform:before{background:radial-gradient(ellipse 52% 30% at 68% 53%,#3CDBC850,transparent 92%)}
+#platform .platform-wave{filter:brightness(.43) saturate(.78);opacity:.48;mix-blend-mode:multiply}
+#platform #demo-caption{color:#174E43}
+#platform .journey{
+ --demo-surface:var(--balance);
+ background:var(--demo-surface);
+ box-shadow:0 20px 44px -26px #03504359
+}
+#platform .demo-scene{background:var(--demo-surface);color:var(--pitch)}
+#platform .demo-story h3{color:var(--pitch)}
+#platform .demo-chapter{color:#005E4E}
+#platform .demo-note{color:#234B44}
+#platform .demo-phone{background:linear-gradient(150deg,#242728,var(--pitch) 60%);border-color:#0E1112;box-shadow:0 0 0 .18cqw #597C70,inset 0 0 0 .18cqw #ffffff3d,0 2cqw 4cqw -.6cqw #07372E44}
+#platform .demo-desk{border-color:var(--soft-edge);background:var(--platform-bg);box-shadow:0 2.6cqw 4.2cqw -1.4cqw #07554442,0 .3cqw .9cqw -.3cqw #0A56441C}
+#platform .demo-desk .demo-device-name{background:var(--demo-surface);color:var(--deep);border-color:var(--soft-edge)}
+#platform .demo-desk .demo-device-name i{background:#217765;box-shadow:1.55cqw 0 #0B594B,-1.55cqw 0 #54AF99}
+#platform .demo-issue>div:first-child,#platform .demo-ready .ico,#platform .demo-team .demo-chip{background:var(--demo-surface);color:var(--deep)}
+#platform .demo-team .demo-row span{color:#30564C}
+#platform .demo-team .demo-row+.demo-row{border-color:var(--soft-edge)}
+#platform .demo-wire{stroke:#116858}
+#platform .demo-link circle{fill:#104C41;stroke:#DDFFF3}
+#platform .demo-packets,#platform .demo-packets .tip{stroke:var(--pitch)}
+#platform .demo-controls{background:var(--demo-surface);border-color:#30454121}
+#platform .demo-count{color:#285248}
+#platform #demo-play{background:var(--control-active);color:var(--control-fg)}
+#platform #demo-play:is(:hover,:focus-visible){background:var(--control-hover)}
+#platform .demo-transport button:not(#demo-play){background:var(--platform-bg);color:var(--deep)}
+#platform .demo-transport button:not(:disabled):not(#demo-play):is(:hover,:focus-visible){background:var(--control-hover);color:var(--control-fg)}
+/* Every chapter uses the same mint. The frame and progress show position. */
+#platform .demo-tracks button,
+#platform .demo-tracks button.past,
+#platform .demo-tracks button[aria-current]{
+ --rail:#77CEBA;background:var(--platform-bg);color:#000;
+ box-shadow:inset 0 0 0 1px #024A3F1F
+}
+#platform .demo-tracks button .ico,#platform .demo-tracks button[aria-current] .ico{color:var(--deep)}
+#platform .demo-tracks button:not([aria-current]):is(:hover,:focus-visible){box-shadow:inset 0 0 0 1px #186E5EA8}
+#platform .demo-tracks button[aria-current]{box-shadow:inset 0 0 0 1.5px var(--deep)}
+#platform .demo-tracks i .past,#platform .demo-tracks [aria-current] i .past{background:#217765}
+#platform .demo-tracks i .now{background:#58B29E}
+#platform .demo-tracks .now:before{background:var(--deep)}
+/* Guest wallet and hotel services */
+#members .member-art{box-shadow:inset 0 0 0 1px #024A3F1F}
+#members .member-art>small{color:#102F2A}
+#members .bronze{color:#18372F;background:linear-gradient(120deg,#AECEC4,#EDF8F2 37%,#B2CFC9 73%,#DEEDE6)}
+#members .jade{color:#003C32;background:linear-gradient(121deg,#12CBA5,#9FFFD8 38%,#33D3AF 74%,#68F0D7)}
+#members .fan .pass.midnight,
+#platform .demo-scene[data-step="3"] .demo-guest .pass.midnight{
+ color:#fff;
+ background:linear-gradient(121deg,#963A43,#BB525B 37%,#91303D 73%,#B04B52)
+}
+#members .points article{border-color:#033A3238}
+#hotels .banner:after{background:linear-gradient(91deg,#111114FA,#141416F2 calc(var(--copy-end,36%) + 1%),#11141568 calc(var(--copy-end,36%) + 15%),transparent 88%)}
+#hotels .banner div{color:#ECFFF8}
+#hotels .banner span:last-child{color:var(--bright)}
+#hotels .operations article{background:var(--members-bg);box-shadow:inset 0 0 0 1px #D5FFF475}
+#members .points article .glyph,#hotels .operations article .glyph{
+ background:var(--icon-bg);color:var(--deep);box-shadow:inset 0 0 0 1px #024A3F1F
+}
+@media(hover:hover){
+ #members .points article:hover .glyph,#hotels .operations article:hover .glyph{background:var(--control-hover);color:var(--control-fg)}
+}
+/* Questions */
+#faq{background:#CBFAED}
+#faq-toggle{color:#000;background:var(--hotels-bg);box-shadow:inset 0 0 0 1px #10393142}
+#faq-toggle[aria-expanded=true]{background:var(--control-active);color:var(--control-fg)}
+#faq-toggle:is(:hover,:focus-visible){background:var(--control-hover);color:var(--control-fg)}
+#faq-list{--rim:clamp(6px,.56vw,8px);padding:var(--rim);background:var(--hotels-bg);box-shadow:0 12px 36px -22px #005D513B,inset 0 0 0 1px #024A3F1F}
+/* Keep the text and controls aligned as rows open and close. */
+#faq #faq-list details{
+ --inset:calc(clamp(20px,2.1vw,32px) - var(--rim));
+ border-radius:calc(var(--panel-radius) - var(--rim))
+}
+#faq-list details+details{margin-top:var(--rim)}
+#faq-list details+details:before{top:calc(var(--rim) / -2)}
+#faq summary{
+ --disc:var(--control-light);--sign:var(--deep);
+ padding-block:calc(24px - var(--rim) / 2)
+}
+@media(max-width:680px){
+ #faq #faq-list details{--inset:calc(18px - var(--rim))}
+ #faq summary{padding-block:calc(19px - var(--rim) / 2)}
+}
+#faq summary:is(:hover,:focus-visible){--disc:var(--control-hover);--sign:var(--control-fg)}
+#faq details[open]:not(.closing){
+ background:var(--control-light);box-shadow:inset 0 0 0 1px #186E5E66
+}
+#faq details[open]:not(.closing):before,
+#faq details[open]:not(.closing)+details:before{opacity:0}
+#faq details[open]:not(.closing) summary{--disc:var(--control-active);--sign:var(--control-fg)}
+#faq summary,#faq details[open]:not(.closing) summary{
+ background:radial-gradient(circle 16px at calc(100% - var(--inset) - 16px) 50%,var(--disc) 96%,transparent 100%)
+}
+#faq summary:before,#faq summary:after{background:var(--sign)}
+@media(max-width:620px){
+ #hotels .banner:after{background:linear-gradient(0deg,#141416FD,#141416D1 59%,#12121708)}
+}
+
+#head:not(.solid,.open) .brand,#footer .brand{color:#fff}
+#head:not(.solid,.open) .brand svg,#footer .brand svg{color:inherit}
+
+/* Balanced Mint – light surfaces */
+:is(#about,#platform,#members,#hotels,#faq) :is(.label,h2,h2 span,.prose,.prose p,.desc,article h3,article p),
+#about :is(.textlink+.textlink,.service-role strong,.service-role small,.service-node),
+#platform :is(.demo-story h3,.demo-chapter,.demo-note,.demo-count,.demo-count b,.demo-tracks button:not([aria-current]),#demo-caption),
+#platform .demo-desk :is(.demo-device-name,.demo-team,h4,.demo-row,.demo-row span,.demo-row b,.demo-chip,.demo-issue span,.demo-ready span),
+#members :is(.member-art>small,.bronze,.jade,.bronze>span,.jade>span),
+#faq :is(details,summary,.answers p){color:#000!important}
+#head:is(.solid,.open) #lang :is(:lang(ko) .ko,:lang(en) .en){text-decoration:underline;text-underline-offset:4px}
+#about .service-hub{
+ width:max(44px,15.5%);border-radius:50%;gap:.65cqw;color:#fff
+}
+#about .service-hub svg{width:43%;color:inherit}
+#about .service-hub b{font-size:clamp(11px,3.15cqw,19px)}
+html[lang=en] #about .service-hub b{font-size:clamp(9px,2.7cqw,16px);letter-spacing:-.02em}
+#head .brand,#footer .brand{font-size:22px;gap:7.5px;min-height:44px}
+#head .brand svg,#footer .brand svg{width:1.5em}
+@media(min-width:881px){#head .brand{margin-inline-end:21.75px}}
+@media(max-width:620px){#head .brand,#footer .brand{font-size:19px;gap:6px}}

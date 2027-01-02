@@ -189,7 +189,9 @@ html[lang=en] .label{letter-spacing:.14em}
  .fine{margin-top:25px;align-items:start;flex-direction:column;gap:8px;font-size:11px}
  .end{gap:10px;flex-wrap:wrap}
 }
-header{position:fixed;left:0;right:0;top:0;z-index:4;color:#fff;border-bottom:1px solid #ffffff34;transition:background .35s,border-color .35s,color .35s}
+/* Overlay the hero by the height of the bar and its 1px bottom rule.
+   Keep the header in the document so it travels with the top edge. */
+header{position:sticky;top:0;margin-bottom:calc(-1px - var(--nav));z-index:4;color:#fff;border-bottom:1px solid #ffffff34;transition:background .35s,border-color .35s,color .35s}
 header:is(.solid,.open){background:#fffefaed;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--ink);border-color:#1b372c17}
 header:is(.solid,.open) .brand svg{color:var(--green)}
 header:not(.solid,.open) nav{--nav-text:#cbffea;--nav-wash:#ffffff24;--nav-mark:var(--accent)}
@@ -339,9 +341,10 @@ html[lang=en] .story em{font-style:italic}
  .glance:lang(en){min-width:278px}
  .cover:lang(en){padding-bottom:clamp(153px,20svh,202px)}
 }
-/* Tablet hero. Keep the desktop arrangement on wide, mouse-only screens. */
-@media screen and (min-width:621px) and (max-width:1366px) and (min-height:500px) and (any-pointer:coarse),
-       screen and (min-width:621px) and (max-width:1024px) and (orientation:portrait){
+/* Group the chart and playback controls on desktop and tablet.
+   Keep the existing layout on short touch screens in landscape. */
+@media screen and (min-width:621px) and (min-height:500px),
+       screen and (min-width:621px) and (pointer:fine){
  #home .cover{--cluster:clamp(344px,34vw,422px)}
  #home .glance{width:var(--cluster);min-width:0;bottom:calc(var(--base) + 58px);padding:14px 18px 12px;border-radius:17px}
  #home .glance .spark{height:clamp(60px,7.8svh,78px);margin-top:10px}

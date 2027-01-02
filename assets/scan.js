@@ -19,7 +19,8 @@
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale,0,0,scale,0,0);
-    const step = Math.max(13, Math.min(24, Math.round(width / 70)));
+    const unit = Math.max(13, Math.min(24, Math.round(width / 70)));
+    const step = unit * .9;
     const box = section.getBoundingClientRect();
     const text = section.querySelector('.purpose').getBoundingClientRect();
     const stacks = width < 881;
@@ -39,8 +40,8 @@
         const small = rand() < .22;
         const phase = x/width*.84+y/height*.43+rand()*.10;
         const tint = rand()<.1 ? '#b69152' : '#159d7c';
-        const length = Math.round(step * (small ? .39 : .56));
-        const weight = small ? 1.25 : (stacks ? 1.5 : 1.8);
+        const length = Math.round(unit * (small ? .39 : .56)) * .85;
+        const weight = small ? 1.1 : (stacks ? 1.35 : 1.6);
         const cx = Math.round(x+step/2), cy = Math.round(y+step/2);
         const arm = (length-weight)/2;
         if (Math.min(cx,cy,width-cx,height-cy) < length/2) continue;
