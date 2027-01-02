@@ -17,8 +17,8 @@
 .service-hub{position:absolute;z-index:2;left:50%;top:55%;transform:translate(-50%,-50%);width:18.5%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9cqw;color:white;border-radius:30%;background:linear-gradient(145deg,#096654,#063931 60%,#052e2d);box-shadow:0 2.6cqw 6cqw -1cqw #003f3861,inset 0 0 0 .25cqw #ffffff29}
 .service-hub svg{width:41%;color:var(--accent)}
 .service-hub b{font-size:clamp(12px,3.6cqw,22px);font-weight:700;line-height:1.1;letter-spacing:0}
-.service-hub:before,.service-hub:after{content:"";position:absolute;inset:-17%;border-radius:50%;border:1px solid #109b7736}
-.service-hub:after{inset:-33%;border-style:dashed;border-color:#109b7740}
+.breath-disc:before,.breath-disc:after{content:"";position:absolute;inset:-17%;border-radius:50%;border:1px solid #109b7736}
+.breath-disc:after{inset:-33%;border-style:dashed;border-color:#109b7740}
 html[lang=en] .service-node{font-size:clamp(12px,2.48cqw,16px);letter-spacing:-.025em;padding-inline:.65cqw}
 @container (max-width:510px){
  .service-map{aspect-ratio:600/538}

@@ -78,7 +78,7 @@
       ko:['안내 데스크에서','멤버십을 선택해요','원하는 멤버십을 직원에게 알려 주세요. 직원이 해당 멤버십의 가입용 QR\u00a0코드를 보여 드려요.'],
       en:['Choose a membership','at the front desk','Tell the staff which membership you’d like, and they’ll show you a QR\u00a0code to sign up.'],
       guest:()=>panel(t('스캔 대기 중','Ready to scan'),viewfinder),
-      desk:()=>panel(t('현장 가입 안내','Join at the desk'),`<div class="demo-issue"><div>${qr}</div><div><b>DINING</b><span>${t('멤버십 가입 QR','Sign-up QR code')}</span></div></div>`),
+      desk:()=>panel(t('QR 발행','Issue QR code'),`<div class="demo-issue"><div>${qr}</div><div><b>DINING</b><span>${t('멤버십 가입 QR','Sign-up QR code')}</span></div></div>`),
       direction:'left'
     },{
       ko:['QR 코드를 스캔해','가입을 시작해요','MINTH\u00a0앱으로 QR\u00a0코드를 스캔한 뒤, 멤버십 혜택과 이용 조건을 확인하고 가입을 진행하세요.'],

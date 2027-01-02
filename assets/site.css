@@ -106,12 +106,14 @@ summary:before,summary:after{position:absolute;content:'';right:6px;top:50%;widt
 summary:after{transform:rotate(90deg);transition:transform .2s}
 details[open]:not(.closing) summary:after{transform:none}
 .answers p{margin:0;padding:0 35px 25px 0;overflow:hidden}
-footer{padding-block:52px 32px;background:#0a2929;color:white}
-.end{gap:25px}
-.top,#contact{gap:12px;min-height:44px;font-size:14px}
-.top{margin-left:auto}
+footer{padding-block:44px 26px;background:#000;color:#fff;font-size:14px;line-height:1.55}
+.end{gap:18px;justify-content:space-between}
+.fine{margin-top:26px;border-top:1px solid #ffffff32;padding-top:14px;gap:18px}
+.policies{display:flex;align-items:center;flex-wrap:wrap;gap:8px 28px}
+.policies span{white-space:nowrap}
+.top,#contact{gap:12px;min-height:44px;white-space:nowrap}
+.top{margin-left:auto;flex:none}
 .top svg{transform:rotate(-90deg);width:17px}
-.fine{margin-top:36px;border-top:1px solid #ffffff32;padding-top:24px;font-size:12px;color:#c3d6d1;line-height:1.65;gap:20px}
 html[lang=en] :is(p,button,summary){letter-spacing:0}
 html[lang=en] .label{letter-spacing:.14em}
 @media(max-width:1100px){
@@ -185,8 +187,10 @@ html[lang=en] .label{letter-spacing:.14em}
  .operations article{display:flex;gap:13px}
  summary{font-size:16px;padding:20px 31px 20px 0}
  .answers p{padding-right:14px;margin:0}
- footer{padding-block:32px}
- .fine{margin-top:25px;align-items:start;flex-direction:column;gap:8px;font-size:11px}
+ footer{padding-block:30px 18px;font-size:clamp(12px,3.3vw,13px)}
+ .fine{margin-top:19px;padding-top:9px;gap:10px}
+ .policies{column-gap:clamp(12px,4vw,20px)}
+ .top{gap:6px}
  .end{gap:10px;flex-wrap:wrap}
 }
 /* Overlay the hero by the height of the bar and its 1px bottom rule.
@@ -462,4 +466,52 @@ html[lang=en] .story em{font-style:italic}
     -webkit-mask-image:linear-gradient(transparent 82%,#0007 92%,#0005);
     mask-image:linear-gradient(transparent 82%,#0007 92%,#0005);
   }
+}
+
+/* Footer documents */
+.policies button{min-height:44px;line-height:inherit;text-underline-offset:4px}
+@media(hover:hover){.policies button:hover{text-decoration:underline}}
+html.policy-open,html.policy-open body{overflow:hidden;overscroll-behavior:none}
+.policy-sheet{
+ --side:clamp(22px,5.5vw,40px);
+ position:fixed;inset:auto 0 0;width:min(100%,736px);max-width:100%;max-height:85vh;max-height:85dvh;
+ margin:0 auto;padding:0;border:0;overflow:hidden;background:#fff;color:#101a18;
+ border-radius:26px 26px 0 0;box-shadow:0 -10px 60px #002c2321;
+ text-align:left;overscroll-behavior:contain;
+}
+.policy-sheet[open]{display:flex;flex-direction:column;animation:policy-in .32s cubic-bezier(.2,.84,.28,1)}
+.policy-sheet::backdrop{background:rgb(5 20 18 / 52%);animation:policy-shade .24s ease-out}
+.policy-sheet.leaving{animation:policy-out .21s ease-in forwards}
+.policy-sheet.leaving::backdrop{animation:policy-shade .21s ease-in reverse forwards}
+@keyframes policy-in{from{transform:translateY(100%)}}
+@keyframes policy-out{to{transform:translateY(100%)}}
+@keyframes policy-shade{from{opacity:0}to{opacity:1}}
+.policy-head{position:relative;flex:none;padding:32px calc(var(--side) + 48px) 20px var(--side);border-bottom:1px solid #dbe8e4;touch-action:none}
+.policy-grip{position:absolute;top:11px;left:50%;margin-left:-21px;width:42px;height:4px;border-radius:4px;background:#c6d5d1}
+.policy-head h2{font:700 clamp(22px,4.4vw,26px)/1.32 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.04em}
+.policy-version{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.5;color:#395950;margin-top:6px;font-weight:500}
+.policy-version::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#16735e}
+.policy-dismiss{position:absolute;top:28px;right:var(--side);background:var(--members-bg);display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+@media(hover:hover){.policy-dismiss:hover{background:var(--platform-bg)}}
+.policy-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:24px var(--side) calc(36px + env(safe-area-inset-bottom,0px));scrollbar-color:#a7c0ba transparent;scrollbar-width:thin}
+.policy-body:focus-visible{outline-offset:-4px}
+.policy-body h3{font-size:17px;font-weight:700;letter-spacing:-.028em;line-height:1.5;margin:0 0 8px;text-wrap:pretty}
+.policy-body p{font-size:15px;line-height:1.8;color:#30433f;white-space:pre-line}
+.policy-body .policy-intro{background:var(--veil);color:#153e34;border-radius:14px;padding:16px 18px;margin-bottom:24px;line-height:1.7}
+.policy-part+.policy-part{margin-top:22px;padding-top:22px;border-top:1px solid #e2ebe9}
+@media(max-width:620px){
+ .policy-head{padding-top:28px;padding-bottom:17px}
+ .policy-dismiss{top:24px}
+ .policy-body{padding-top:20px}
+ .policy-body h3{font-size:16px}
+ .policy-version{font-size:12px}
+}
+@media(max-height:480px){
+ .policy-sheet{max-height:96vh;max-height:96dvh}
+ .policy-head{padding-block:20px 10px}
+ .policy-grip{top:7px}
+ .policy-dismiss{top:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ .policy-sheet[open],.policy-sheet[open]::backdrop{animation:none}
 }

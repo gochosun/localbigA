@@ -5,6 +5,7 @@
  /* Shared controls on light mint surfaces. */
  --icon-bg:var(--platform-bg);--control-light:var(--members-bg);
  --control-active:var(--pitch);--control-fg:var(--bright);--control-hover:var(--deep);
+ --progress-track:#438575;--progress-ink:#052F28;
  --balance:#B2F8E6;--vivid:#66F1CD;--pitch:#141416;--deep:#003F36;--secondary:#164C43;
  --veil:#DEFDF4;--mist:#EFFEF9;--soft-edge:#07392F33;--bright:#94FFDE
 }
@@ -28,7 +29,15 @@ body{background:#000000}
 }
 #head:is(.solid,.open) :is(.brand svg,#lang,#lang span){color:inherit}
 #head:is(.solid,.open) #lang b{background:#ffffff73}
-#head:is(.solid,.open) :focus-visible{outline-color:var(--bright)}
+#head :focus-visible{outline-color:var(--bright)}
+/* Back the mint focus ring with dark ink over changing photography. */
+#head:not(.solid,.open) :is(.brand,#lang,#toggle):focus-visible{
+ outline-offset:2px;box-shadow:0 0 0 6px #0B1815
+}
+#head:not(.solid,.open) nav a:focus-visible{box-shadow:0 0 0 4px #0B1815}
+/* The 2px line keeps its original size and transform. */
+#home .rail{background:var(--progress-track);box-shadow:0 0 0 1px #0B1815}
+#home .rail span{background:var(--bright)}
 #head:is(.solid,.open) nav{--nav-text:#fff;--nav-wash:#ffffff1f;--nav-mark:var(--bright)}
 #head:is(.solid,.open) nav a[aria-current="location"]{color:#0B1815;text-shadow:none}
 #head:is(.solid,.open) nav a[aria-current="location"]::before{
@@ -58,8 +67,8 @@ body{background:#000000}
  background:linear-gradient(138deg,#2C3432,var(--pitch) 62%);
  box-shadow:0 2.15cqw 4.7cqw -.9cqw #0030274A,inset 0 .22cqw #FFFFFF45,inset 0 0 0 .17cqw #0004
 }
-#about .service-hub:before{border-color:#06473B37;box-shadow:0 0 0 1.25cqw #EBFFF92E}
-#about .service-hub:after{border-color:#00554366}
+#about .breath-disc:before{border-color:#06473B37;box-shadow:0 0 0 1.25cqw #EBFFF92E}
+#about .breath-disc:after{border-color:#00554366}
 #about .service-node{
  background:var(--platform-bg);color:var(--pitch);
  border-color:#024A3F1F;box-shadow:0 1.3cqw 3.2cqw -.85cqw #0B705734,inset 0 .1cqw #FFF8
@@ -108,20 +117,20 @@ body{background:#000000}
 #platform .demo-tracks button,
 #platform .demo-tracks button.past,
 #platform .demo-tracks button[aria-current]{
- --rail:#77CEBA;background:var(--platform-bg);color:#000;
+ --rail:var(--progress-track);background:var(--platform-bg);color:#000;
  box-shadow:inset 0 0 0 1px #024A3F1F
 }
 #platform .demo-tracks button .ico,#platform .demo-tracks button[aria-current] .ico{color:var(--deep)}
 #platform .demo-tracks button:not([aria-current]):is(:hover,:focus-visible){box-shadow:inset 0 0 0 1px #186E5EA8}
 #platform .demo-tracks button[aria-current]{box-shadow:inset 0 0 0 1.5px var(--deep)}
-#platform .demo-tracks i .past,#platform .demo-tracks [aria-current] i .past{background:#217765}
-#platform .demo-tracks i .now{background:#58B29E}
-#platform .demo-tracks .now:before{background:var(--deep)}
+#platform .demo-tracks i .past,#platform .demo-tracks [aria-current] i .past{background:var(--progress-ink)}
+#platform .demo-tracks i .now{background:var(--rail)}
+#platform .demo-tracks .now:before{background:var(--progress-ink)}
 /* Guest wallet and hotel services */
 #members .member-art{box-shadow:inset 0 0 0 1px #024A3F1F}
 #members .member-art>small{color:#102F2A}
 #members .bronze{color:#18372F;background:linear-gradient(120deg,#AECEC4,#EDF8F2 37%,#B2CFC9 73%,#DEEDE6)}
-#members .jade{color:#003C32;background:linear-gradient(121deg,#12CBA5,#9FFFD8 38%,#33D3AF 74%,#68F0D7)}
+#members .jade{color:#003C32;background:linear-gradient(121deg,#cfa56b,#fae8bf 38%,#c69c62 74%,#f0d7a5)}
 #members .fan .pass.midnight,
 #platform .demo-scene[data-step="3"] .demo-guest .pass.midnight{
  color:#fff;
@@ -130,7 +139,7 @@ body{background:#000000}
 #members .points article{border-color:#033A3238}
 #hotels .banner:after{background:linear-gradient(91deg,#111114FA,#141416F2 calc(var(--copy-end,36%) + 1%),#11141568 calc(var(--copy-end,36%) + 15%),transparent 88%)}
 #hotels .banner div{color:#ECFFF8}
-#hotels .banner span:last-child{color:var(--bright)}
+#hotels .banner span:last-child{color:inherit}
 #hotels .operations article{background:var(--members-bg);box-shadow:inset 0 0 0 1px #D5FFF475}
 #members .points article .glyph,#hotels .operations article .glyph{
  background:var(--icon-bg);color:var(--deep);box-shadow:inset 0 0 0 1px #024A3F1F
@@ -140,9 +149,8 @@ body{background:#000000}
 }
 /* Questions */
 #faq{background:#CBFAED}
-#faq-toggle{color:#000;background:var(--hotels-bg);box-shadow:inset 0 0 0 1px #10393142}
-#faq-toggle[aria-expanded=true]{background:var(--control-active);color:var(--control-fg)}
-#faq-toggle:is(:hover,:focus-visible){background:var(--control-hover);color:var(--control-fg)}
+#faq #faq-toggle{color:#000;background:var(--hotels-bg);box-shadow:inset 0 0 0 1px #10393142}
+#faq #faq-toggle[aria-expanded=true]{background:var(--control-active);color:var(--control-fg)}
 #faq-list{--rim:clamp(6px,.56vw,8px);padding:var(--rim);background:var(--hotels-bg);box-shadow:0 12px 36px -22px #005D513B,inset 0 0 0 1px #024A3F1F}
 /* Keep the text and controls aligned as rows open and close. */
 #faq #faq-list details{
@@ -159,7 +167,6 @@ body{background:#000000}
  #faq #faq-list details{--inset:calc(18px - var(--rim))}
  #faq summary{padding-block:calc(19px - var(--rim) / 2)}
 }
-#faq summary:is(:hover,:focus-visible){--disc:var(--control-hover);--sign:var(--control-fg)}
 #faq details[open]:not(.closing){
  background:var(--control-light);box-shadow:inset 0 0 0 1px #186E5E66
 }
@@ -195,3 +202,32 @@ html[lang=en] #about .service-hub b{font-size:clamp(9px,2.7cqw,16px);letter-spac
 #head .brand svg,#footer .brand svg{width:1.5em}
 @media(min-width:881px){#head .brand{margin-inline-end:21.75px}}
 @media(max-width:620px){#head .brand,#footer .brand{font-size:19px;gap:6px}}
+
+#about .service-hub {background:none;box-shadow:none}
+#about .breath-disc {
+ position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(138deg,#2C3432,var(--pitch) 62%);
+ box-shadow:0 2.15cqw 4.7cqw -.9cqw #0030274A,inset 0 .22cqw #FFFFFF45,inset 0 0 0 .17cqw #0004
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+ #about .breath-disc,
+ #about .breath-disc::before,
+ #about .breath-disc::after {
+   animation: minth-breathe 4.8s cubic-bezier(.4,0,.32,1) infinite var(--run,paused);
+   transform-origin:50% 50%;
+ }
+ #about .breath-disc::before {animation-name:minth-halo;animation-delay:.08s}
+ #about .breath-disc::after {animation-name:minth-orbit;animation-delay:.16s}
+ @keyframes minth-breathe {
+   0%,100% {transform:scale(1)}
+   42% {transform:scale(1.075)}
+ }
+ @keyframes minth-halo {
+   0%,100% {transform:scale(1);opacity:.8}
+   42% {transform:scale(1.048);opacity:1}
+ }
+ @keyframes minth-orbit {
+   0%,100% {transform:scale(1);opacity:.95}
+   42% {transform:scale(1.09);opacity:.5}
+ }
+}

@@ -350,3 +350,48 @@ if ('IntersectionObserver' in window) {
   });
 }
 
+
+;(() => {
+  for (const trigger of document.querySelectorAll('.policies button[aria-controls]')) {
+    const sheet = document.getElementById(trigger.getAttribute('aria-controls'));
+    const body = sheet.querySelector('.policy-body');
+    const head = sheet.querySelector('.policy-head');
+    let startY = null;
+    function dismiss() {
+      if (!sheet.open || sheet.classList.contains('leaving')) return;
+      sheet.classList.add('leaving');
+      const finish = () => {
+        sheet.close();
+        sheet.classList.remove('leaving');
+        document.documentElement.classList.remove('policy-open');
+        trigger.focus({preventScroll:true});
+      };
+      const slide = sheet.getAnimations().find(a => a.animationName === 'policy-out');
+      if (slide) slide.finished.then(finish, finish);
+      else finish();
+    }
+    trigger.addEventListener('click', () => {
+      document.documentElement.classList.add('policy-open');
+      sheet.showModal();
+      body.scrollTop = 0;
+    });
+    sheet.querySelector('.policy-dismiss').addEventListener('click', dismiss);
+    sheet.addEventListener('cancel', e => { e.preventDefault(); dismiss(); });
+    sheet.addEventListener('click', e => {
+      if (e.target !== sheet) return;
+      const box = sheet.getBoundingClientRect();
+      if (e.clientY < box.top || e.clientX < box.left || e.clientX > box.right) dismiss();
+    });
+    head.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'touch' || !e.isPrimary || e.target.closest('button')) return;
+      startY = e.clientY;
+      head.setPointerCapture(e.pointerId);
+    });
+    head.addEventListener('pointerup', e => {
+      if (!e.isPrimary) return;
+      if (startY !== null && e.clientY - startY > 60) dismiss();
+      startY = null;
+    });
+    head.addEventListener('pointercancel', () => { startY = null; });
+  }
+})();

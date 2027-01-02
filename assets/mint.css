@@ -166,8 +166,8 @@ html[lang=en] :is(#about,#members) h2{font-size:clamp(31px,3.34vw,56px)}
  box-shadow:0 2.6cqw 4.7cqw -1.1cqw #00574452,inset 0 .22cqw .15cqw #B4FFF159,inset 0 0 0 .16cqw #134B44;
  color:#F0FFFA;border-radius:28%
 }
-#about .service-hub:before{border:1px solid #009E7936;box-shadow:0 0 0 1.25cqw #FAFFFD59}
-#about .service-hub:after{border:1px dashed #099C7E56}
+#about .breath-disc:before{border:1px solid #009E7936;box-shadow:0 0 0 1.25cqw #FAFFFD59}
+#about .breath-disc:after{border:1px dashed #099C7E56}
 #about .service-hub svg{color:var(--mint-fresh)}
 #about .service-node{
  background:linear-gradient(156deg,#FFFFFF,#FAFFFD);color:#163733;border-color:#D2EAE2;
