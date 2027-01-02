@@ -12,7 +12,10 @@ const targets = links.map(a => $(a.hash));
 function menu(open) {
   header.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', String(open));
-  if (open) links[0].focus({preventScroll:true});
+  if (open) {
+    $('#menu').scrollTop = 0;
+    links[0].focus({preventScroll:true});
+  }
   syncPlayback();
 }
 
@@ -395,3 +398,20 @@ if ('IntersectionObserver' in window) {
     head.addEventListener('pointercancel', () => { startY = null; });
   }
 })();
+
+// Reserve space for text reflow independently of the decorative animations.
+if ('ResizeObserver' in window) {
+  const chart = $('.glance');
+  const art = $('.demo-art');
+  const phone = $('.demo-phone');
+  const guest = $('.demo-guest');
+  const desk = $('.demo-desk');
+  const fit = new ResizeObserver(() => {
+    const chartHeight = chart.offsetHeight;
+    const guestEnd = phone.offsetTop + phone.clientTop + guest.offsetTop + guest.offsetHeight;
+    const deskEnd = desk.offsetTop + desk.offsetHeight;
+    $('.cover').style.setProperty('--chart-h', chartHeight + 'px');
+    art.style.minHeight = (Math.max(guestEnd, deskEnd) + 3) + 'px';
+  });
+  [chart,guest,desk,phone,$('.demo-phone .demo-device-name')].forEach(el => fit.observe(el));
+}

@@ -18,7 +18,7 @@
   const icon = id => `<svg class="ico"><use href="#${id}"/></svg>`;
 
   // Illustrations only. No camera, membership data or scannable payload.
-  const card = '<div class="pass midnight"><span>DINING</span><span>Privilege Membership</span></div>';
+  const card = '<div class="pass midnight"><span>DINING</span><span lang="en">Privilege Membership</span></div>';
   const qr = `<svg class="demo-qr" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3">
     <path d="M5 5h12v12H5zM31 5h12v12H31zM5 31h12v12H5z"/>
     <path d="M22 4v6h4v6m-4 4v7h5v5h5v-9h-5m8-2h8v7m-39-6h7v4h5v-4h2m4 9v6h5v6m5-1v-5h5v-5h6m-1 6v6h-5"/>
@@ -178,6 +178,11 @@
     slide.dataset.direction = item.direction;
     slide.dataset.chapter = part;
     slide.dataset.step = current+1;
+    // Keep focus in the transport when a boundary button becomes unavailable.
+    if ((current === 0 && document.activeElement === find('#demo-prev')) ||
+        (current === scenes.length - 1 && document.activeElement === find('#demo-next'))) {
+      play.focus({preventScroll:true});
+    }
     find('#demo-prev').disabled = current===0;
     find('#demo-next').disabled = current===scenes.length-1;
     if (!reduced) [story,guest,hotel].forEach((el,i)=>{

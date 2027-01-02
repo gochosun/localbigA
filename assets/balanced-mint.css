@@ -20,7 +20,7 @@ body{background:#000000}
 :is(#about,#platform,#members,#hotels,#faq,header:is(.solid,.open)) ::selection{color:var(--bright);background:var(--pitch)}
 :is(#about,#platform,#members,#hotels,#faq,header:is(.solid,.open)) :focus-visible{outline-color:#003F36}
 :is(#about,#platform,#members,#hotels,#faq) .label{color:#0A372F}
-:is(#about,#platform,#members,#hotels,#faq) .label:before{background:linear-gradient(90deg,#151616 0 39%,transparent 39% 57%,#096552 57%)}
+:is(#about,#platform,#members,#hotels,#faq) .label:before{background:#095649}
 :is(#about,#members,#hotels) h2 span:last-child,#demo-title span{color:#005547}
 /* The overlay moves with the hero. Only its palette changes on scroll. */
 #head:is(.solid,.open){
@@ -231,3 +231,31 @@ html[lang=en] #about .service-hub b{font-size:clamp(9px,2.7cqw,16px);letter-spac
    42% {transform:scale(1.09);opacity:.5}
  }
 }
+
+/* Keep focus inside the circular control, including WebKit dialog autofocus. */
+.policy-dismiss:focus-visible{outline:3px solid #006558;outline-offset:-3px}
+@media(max-width:880px){
+ #head.open #menu{max-height:calc(100vh - var(--nav) - 1px);max-height:calc(100dvh - var(--nav) - 1px);overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:8px}
+}
+/* Leave room for user-defined text spacing and wrapped date labels. */
+#home .caption-line{flex-wrap:wrap;white-space:normal;row-gap:2px}
+#home .caption-line small{margin-inline-start:auto}
+@media screen and (max-width:620px){
+ #home{height:auto;max-height:none}
+ #home .cover{height:auto;min-height:clamp(650px,100svh,970px);padding-top:calc(var(--nav) + 14px)}
+}
+@media screen and (max-width:510px){
+ #home .cover{padding-bottom:calc(var(--base) + max(166px, var(--chart-h,0px) + 70px))}
+}
+@media screen and (min-width:511px) and (max-width:620px){
+ #home .cover{padding-bottom:max(clamp(157px,20svh,202px),calc(var(--base) + var(--chart-h,0px) + 8px))}
+ #home:lang(en) .cover{padding-bottom:max(clamp(153px,20svh,202px),calc(var(--base) + var(--chart-h,0px) + 8px))}
+}
+@media screen and (min-width:511px) and (max-width:620px) and (max-height:720px){
+ #home:lang(ko) .cover{padding-bottom:max(130px,calc(var(--base) + var(--chart-h,0px) + 8px))}
+}
+.demo-receipt .demo-row,.demo-invite .demo-row{flex-wrap:wrap;column-gap:.4em}
+.demo-guest :is(.demo-receipt,.demo-invite) .demo-row b{white-space:nowrap;margin-inline-start:auto}
+.demo-team{height:auto;min-height:26.6cqw}
+#platform{overflow:clip}
+@media(max-width:680px){.demo-team{min-height:30.5cqw}}

@@ -214,8 +214,6 @@ header:not(.solid,.open) #lang b{background:#ffffff73}
 .cover{height:100%;position:relative;display:flex;align-items:center;padding-top:calc(var(--nav) * .25)}
 .storyline{width:100%;z-index:1}
 .story{width:max-content;max-width:100%}
-.story .label{color:#d2f5e6;letter-spacing:.18em;gap:15px;margin:0 0 clamp(20px,3vh,36px);font-size:12px;font-weight:550}
-.story .label:before{width:39px}
 .story :is(h1,h2){font-size:clamp(48px,min(5.07vw,8.9vh),89px);font-weight:540;letter-spacing:-.052em;word-spacing:.04em;line-height:1.21;margin-left:-.04em;text-shadow:0 2px 20px #04231e29}
 .story em{font-style:normal}
 .story b{font-weight:inherit;color:var(--scene-accent)}
@@ -289,8 +287,6 @@ html[lang=en] .story em{font-style:italic}
  .cover{align-items:flex-end;padding:0 0 clamp(157px,20svh,202px)}
  .story :is(h1,h2){font-size:clamp(34px,9.85vw,56px);line-height:1.23;font-weight:590}
  html[lang=en] .story :is(h1,h2){font-size:clamp(33px,9.36vw,51px)}
- .story .label{font-size:10px;gap:10px;letter-spacing:.14em;margin-bottom:16px}
- .story .label:before{width:23px}
  .story .intro{font-size:clamp(14px,3.62vw,16px);line-height:1.67;margin:17px 0 25px}
  .story .btn{padding-inline:21px;gap:23px}
  .glance{width:51%;padding:13px 14px 10px;background:#ffffff04;box-shadow:none;border-radius:15px;border-color:#ffffff47}
@@ -387,8 +383,8 @@ html[lang=en] .story em{font-style:italic}
 @media (prefers-reduced-motion:no-preference){
  :root{--ease:cubic-bezier(.19,.72,.23,1)}
  .story>*{animation:arrive .82s var(--ease) backwards}
- .story>:nth-child(2){animation-delay:80ms}
- .story>:nth-child(3){animation-delay:150ms}
+ .story>h1{animation-delay:80ms}
+ .story>.intro{animation-delay:150ms}
  .story>.btn{animation-delay:210ms}
  .scenery img.current{animation:pan 4.5s var(--ease) both}
  .chart .caption-line{animation:arrive .68s var(--ease) backwards}
